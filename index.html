@@ -1,925 +1,989 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ortak Karar Forumu v2.5</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#f4f6f4;--sf:#ffffff;--ink:#14231b;--mu:#53645b;--ac:#0b6650;
-      --no:#bd215b;--ln:#d2ded6;--hl:#e4f0ea;--warn:#c88300;--card-shadow:0 2px 8px rgba(0,0,0,0.04);
-      box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
-    }
-    @media(prefers-color-scheme:dark){
-      :root:not([data-theme="light"]){
-        --bg:#0e1713;--sf:#15221c;--ink:#e4eee8;--mu:#92a49b;--ac:#41c7a1;
-        --no:#f26896;--ln:#26372f;--hl:#193026;--warn:#e6a117;--card-shadow:0 2px 8px rgba(0,0,0,0.25)
-      }
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
-    h1,h2,h3,h4{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.2;margin:.2em 0 .4em}
-    h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.02em}
-    h2{font-size:1.3rem;font-weight:700}h3{font-size:1.05rem;font-weight:600}
-    main{max-width:960px;margin:0 auto;padding:16px}
-    .chain{display:flex;gap:3px;flex-wrap:wrap;margin:10px 0 6px}
-    .chain i{width:13px;height:13px;border-radius:3px;display:block;transition:transform .1s}
-    .chain i:hover{transform:scale(1.4)}
-    nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:2px solid var(--ln);margin-bottom:16px}
-    nav button{white-space:nowrap;font-weight:600;font-size:.92rem}
-    button,select,input,textarea{font:inherit;color:inherit}
-    button{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 13px;cursor:pointer;transition:all .15s}
-    button:hover{border-color:var(--ac);background:var(--hl)}
-    button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
-    button.pri:hover{filter:brightness(1.1)}
-    button.no{border-color:var(--no);color:var(--no)}button.no:hover{background:var(--no);color:#fff}
-    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-    input,select,textarea{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:9px;margin:4px 0 10px}
-    label{font-size:.88rem;color:var(--mu);font-weight:600}
-    .card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:var(--card-shadow)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-    .stat b{font:800 1.7rem "Bricolage Grotesque",sans-serif;display:block;color:var(--ac)}
-    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .mu{color:var(--mu);font-size:.88rem}
-    .tag{font-size:.78rem;font-weight:600;border:1px solid var(--ln);border-radius:20px;padding:2px 9px;background:var(--hl);color:var(--ink)}
-    .tag-ai{background:#2b1b4a;color:#d8b4fe;border-color:#6b21a8}
-    .tag-exp{background:#1e3a5f;color:#93c5fd;border-color:#2563eb}
-    .tag-ok{background:#064e3b;color:#a7f3d0;border-color:#059669}
-    .tag-no{background:#4c0519;color:#fecdd3;border-color:#e11d48}
-    .bar{height:10px;border-radius:5px;background:var(--ln);overflow:hidden;display:flex;margin:8px 0}
-    .bar span{display:block;height:100%}
-    .msg{border-left:4px solid var(--ac);background:var(--hl);padding:10px 14px;margin-bottom:14px;border-radius:0 8px 8px 0;font-weight:600}
-    .part{border-left:3px solid var(--ac);padding:6px 12px;margin:10px 0;background:rgba(0,0,0,0.015);border-radius:0 6px 6px 0}
-    .part.h{opacity:.45;border-color:var(--no);text-decoration:line-through}
-    .ind{margin-left:calc(var(--d)*18px)}
-    code{font-size:.8rem;word-break:break-all;background:rgba(0,0,0,0.05);padding:2px 4px;border-radius:4px}
-    .scroll{overflow-x:auto}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ortak Karar Forumu v2 — Yapay Zeka için Yazılım Mühendisliği</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f1;--sf:#fff;--ink:#17261f;--mu:#5d6b64;--ac:#0f6b57;--no:#b4235a;--ln:#d5ddd7;--hl:#e3efe9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a16;--sf:#17241f;--ink:#e6efe9;--mu:#9fb0a7;--ac:#4fc3a1;--no:#f0719d;--ln:#2b3b34;--hl:#1d3129}}
+:root[data-theme="dark"]{--bg:#101a16;--sf:#17241f;--ink:#e6efe9;--mu:#9fb0a7;--ac:#4fc3a1;--no:#f0719d;--ln:#2b3b34;--hl:#1d3129}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.15;margin:.2em 0 .5em}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.02em}h2{font-size:1.35rem}h3{font-size:1.05rem}
+main{max-width:940px;margin:0 auto;padding:16px}
+.chain{display:flex;gap:3px;flex-wrap:wrap;margin:10px 0 4px}.chain i{width:14px;height:14px;border-radius:3px;display:block}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0;border-bottom:1px solid var(--ln);margin-bottom:14px}
+nav button{white-space:nowrap}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:6px 12px;cursor:pointer;transition:all .15s}
+button:hover{border-color:var(--ac)}button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.no{border-color:var(--no);color:var(--no)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px;margin:3px 0 10px}
+label{font-size:.9rem;color:var(--mu);font-weight:600}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat b{font:800 1.8rem "Bricolage Grotesque",sans-serif;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mu{color:var(--mu);font-size:.9rem}
+.tag{font-size:.8rem;border:1px solid var(--ln);border-radius:20px;padding:1px 9px;background:var(--hl)}
+.tag.ai{background:#fdf2f8;color:#9d174d;border-color:#fbcfe8}
+.tag.exp{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.bar{height:10px;border-radius:5px;background:var(--ln);overflow:hidden;display:flex;margin:6px 0}.bar span{display:block}
+.msg{border-left:4px solid var(--ac);background:var(--hl);padding:8px 12px;margin-bottom:12px;border-radius:0 8px 8px 0}
+.part{border-left:3px solid var(--ac);padding:2px 10px;margin:8px 0}.part.h{opacity:.5;border-color:var(--no)}
+.ind{margin-left:calc(var(--d)*18px)}code{font-size:.8rem;word-break:break-all}
+details{margin-bottom:8px}summary{cursor:pointer;font-weight:600}.doc li{margin:3px 0}.doc{max-width:75ch}
+.scroll{overflow-x:auto}
+.badge-btn{font-size:.8rem;padding:4px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px}
+</style>
 </head>
 <body>
 <main id="app"></main>
 
 <script>
-var $ = function(s){ return document.querySelector(s); };
-var esc = function(t){
-  return String(t === null || t === undefined ? '' : t)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='forum_v4_state',SESSION_KEY='forum_session_user',uid=()=>Math.random().toString(36).slice(2,9);
+let S,me=null,tab='acc',open=null,msg=[],showH=false;
+
+const TABS={
+  acc:'👤 Hesap & Giriş (Öncelikli)',
+  panel:'📊 Panel (Deshpord)',
+  topics:'📚 Konular',
+  props:'🗳️ Oylamalar',
+  deleg:'🔗 Delegasyon Grafı',
+  ledger:'⛓️ Dağıtık Defter',
+  rules:'📜 Kurallar & Ontoloji',
+  patterns:'🧩 Tasarım Desenleri',
+  classes:'📐 Sınıf Diyagramı',
+  tests:'🧪 Birim Testler'
 };
 
-var KEY = 'forum_v25_seed';
-var SESS = 'forum_v25_user';
-var uid = function(){ return Math.random().toString(36).slice(2, 9); };
-
-var S;
-var me = null;
-var tab = 'acc';
-var open = null;
-var msg = [];
-var showH = false;
-
-var TABS = {
-  acc: 'Hesap ve Giris',
-  panel: 'Deshpord',
-  topics: 'Konular',
-  props: 'Oylamalar',
-  deleg: 'Delegasyon Grafi',
-  ledger: 'Dagitik Defter',
-  rules: 'Kurallar'
-};
-
-var RULES = [
-  'Hicbir kayit gercekten silinmez; yalnizca gizlenir ve defterde kalir.',
-  'Sistemdeki her degisiklik oylamayla yapilir.',
-  'Esit oy hakki: 1 uye = 1 oy. Bilirkisi/YZ = 10 puan.',
-  'Azinlik korumasi: Tek bir guc odagi toplam oyun %20sini asamaz.',
-  'Silme, gizleme ve kapatma 2/3 nitelikli cogunluk ister. Digerleri 1/2 basit cogunluk. Katilim baraji %25tir.',
-  'Tum islemler SHA-256 zinciriyle dagitik deftere yazilir.'
+const RULES=[
+  'Hiçbir kayıt gerçekten silinmez; yalnızca gizlenir ve defterde kalır.',
+  'Sistemdeki her değişiklik oylamayla yapılır.',
+  'Konuya eşit hak: bir kişi bir oy. Uzman veya YZ oyu 10 puandır; tek bir oy kaynağı toplam gücün %20’sini (en az 10) aşamaz.',
+  'Oylamaya yalnızca konudan etkilenenler katılır.',
+  'Silme, gizleme ve kapatma 2/3 çoğunluk ister; diğer değişiklikler basit çoğunluk. Her oylamada %25 katılım şarttır.',
+  'Her işlem zincirleme özetle (hash) deftere yazılır.',
+  'Bu kurallar oylamayla değiştirilemez.'
 ];
 
-var REG = [
-  'm.1 Degismez kurallara aykiri oneri reddedilir.',
-  'm.2 Hakaret ve argo iceren dil kullanilamaz.',
-  'm.3 Baslik 5-80, konu metni 20-600, ek metin 10-600 karakter olmalidir.',
-  'm.4 Kullanici basina en fazla 3 aktif oneri limiti.',
-  'm.5 Jaccard Benzerlik: Mevcut konulara %60+ benzer baslik acilamaz.',
-  'm.6 Yetki Denetimi: Yalnizca ilgili alanin uyeleri oy verebilir.'
+const REG=[
+  'm.1 Değişmez kurallara aykırı öneri (kalıcı silme, oylamayı kaldırma) reddedilir.',
+  'm.2 Hakaret içeren dil kullanılamaz.',
+  'm.3 Başlık 5–80, konu metni 20–600, ek metin 10–600 karakter olmalı.',
+  'm.4 Bir kullanıcının en fazla 3 açık önerisi olabilir (kalabalık kontrolü).',
+  'm.5 Mevcut bir konuya %60+ benzeyen yeni konu açılamaz.',
+  'm.6 Yalnızca alanın üyesi öneri yapabilir.'
 ];
-
-var THR = { create: 0.5, edit: 0.5, delPart: 0.66, delete: 0.66, close: 0.66, field: 0.5 };
 
 async function sha(t){
-  try {
-    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
-    return Array.from(new Uint8Array(b)).map(function(x){ return x.toString(16).padStart(2, '0'); }).join('');
-  } catch(e) {
-    var h = 0;
-    for(var i = 0; i < t.length; i++){
-      h = (h * 31 + t.charCodeAt(i)) | 0;
-    }
-    return 'x' + (h >>> 0).toString(16);
+  try{
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+    return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }catch(e){
+    let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return'x'+(h>>>0).toString(16);
   }
 }
 
-function save(){
-  try {
-    localStorage.setItem(KEY, JSON.stringify(S));
-    if(me){
-      localStorage.setItem(SESS, me.id);
+function save(){try{Repo.i.persist(S,me?me.id:null)}catch(e){}}
+
+const log=(a,d)=>Ledger.append(a,d);
+
+async function init(){
+  let s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+
+  if(!s){
+    const salt='demo',H=await sha(salt+'demo12345');
+    const mk=(id,n,s,nick,int,x)=>({id,name:n,sur:s,birth:'1999-05-12',addr:'Kampüs İçi Öğrenci Yurdu No:4',nick,salt,ph:H,int,demo:1,...x});
+
+    s={
+      onto:[
+        ['edu','Eğitim',0],['uni','Üniversite','edu'],['cls','Sınıf','uni'],
+        ['spor','Spor',0],['fb','Futbol','spor'],['basket','Basketbol','spor'],
+        ['tek','Teknoloji',0],['yaz','Yazılım','tek'],['ai_field','Yapay Zekâ','tek'],
+        ['sehir','Şehir',0],['ulasim','Ulaşım','sehir'],
+        ['egl','Eğlence',0],['oyun','Oyunlar','egl'],['sinema','Sinema & Kültür','egl'],
+        ['diger','Diğer',0]
+      ].map(a=>({id:a[0],n:a[1],p:a[2]||null})),
+
+      users:[
+        mk('u1','Caner','Yılmaz','caner_dev',['yaz','tek','uni','ulasim','oyun']),
+        mk('u2','Mert','Aydın','mert',['fb','spor','oyun','sehir','ulasim']),
+        mk('u3','Zeynep','Bulut','zeynep',['uni','yaz','ai_field','sinema','edu']),
+        mk('u4','Can','Demir','can',['cls','uni','basket','spor','oyun']),
+        mk('u5','Deniz','Kaya','deniz',['fb','spor','sehir','ulasim','sinema']),
+        mk('n1','Nijat','Aliyev','nijat',['egl','oyun','fb','spor','sinema']),
+        mk('n2','Osman','Kurt','osman',['egl','oyun','yaz','tek','basket']),
+        mk('n3','Revan','Gül','revan',['egl','oyun','uni','edu','ulasim']),
+        mk('n4','Maqa','Tagiyev','maqa',['egl','oyun','fb','sehir','sinema']),
+        mk('e1','Prof. Ayşe','Kaya','ayse_hoca',['spor','fb','basket','edu'],{exp:'spor'}),
+        mk('e2','Claude','Futbol-YZ','claude-futbol',['fb','spor','ulasim'],{exp:'fb',ai:true}),
+        mk('e3','Dr. Tolga','Işık','tolga_dr',['tek','yaz','ai_field','uni'],{exp:'tek'})
+      ],
+
+      topics:[],
+      props:[],
+      deleg:[
+        {from:'u2',to:'e2',field:'fb'},
+        {from:'n1',to:'e2',field:'fb'},
+        {from:'u3',to:'e3',field:'yaz'},
+        {from:'n2',to:'e3',field:'tek'},
+        {from:'n4',to:'e1',field:'spor'}
+      ],
+      ledger:[]
+    };
+
+    const T=(id,title,parent,field,body)=>s.topics.push({id,title,parent,field,status:'açık',hidden:false,by:'u1',parts:[{id:id+'p',t:body,by:'u1',hidden:false}]});
+    T('t1','Eğitim kuralları',null,'edu','Eğitimle ilgili ortak kararların toplandığı ana başlık.');
+    T('t2','Kampüse uçak indirilmesi','t1','uni','Kampüs çimlerine uçak indirilmesi hem öğrencileri hem personeli etkiler; karar üniversite çapında verilir.');
+    T('t3','Sınıf içinde telefon kullanımı','t2','cls','Derste telefonların sessize alınması önerilir. Yalnızca sınıf üyeleri oy verir.');
+    T('t4','Futbolda VAR ve Hakem İtirazları',null,'fb','Maçlarda video yardımcı hakem kararlarının yapay zekâ ile duyurulması bu başlıkta tartışılır.');
+    T('t5','Kampüs Oyun ve Eğlence Etkinlikleri',null,'egl','Arkadaşlarla yapılacak domino, satranç ve kültürel etkinlik önerilerinin toplandığı ana başlık.');
+
+    S=s;
+    await log('sistem',{m:'Platform ontoloji ve önceden tanımlı delegasyon grafı ile kuruldu'});
+
+    // 1. KABUL EDİLEN OYLAMA: Halı saha VAR itiraz kuralı (Futbol) - Claude otonom oy verdi
+    const p1 = {
+      id: 'prop_demo_var',
+      type: 'edit',
+      pl: { tid: 't4', body: 'VAR itiraz süresi kaptanlar için maç başına azami 60 saniye ile sınırlandırılmıştır.' },
+      by: 'u2',
+      votes: { u2: 'e', u5: 'e', n1: 'e', e2: 'e' },
+      st: 'kabul',
+      t: Date.now() - 7200000
+    };
+    S.props.push(p1);
+    await log('öneri:edit', { p: p1.id, by: 'mert', tid: 't4' });
+    await log('ai_otonom_oy', { p: p1.id, ai: 'claude-futbol', v: 'e', sebep: 'Lojistik açıdan maç akışını hızlandırır' });
+    await log('oy', { p: p1.id, by: 'deniz', v: 'e' });
+    await log('oy', { p: p1.id, by: 'nijat', v: 'e' });
+    await log('sonuç', { p: p1.id, st: 'kabul', y: 13, n: 0 });
+    S.topics.find(t=>t.id==='t4').parts.push({ id: 'part_var_rule', t: p1.pl.body, by: 'u2', hidden: false });
+
+    // 2. KABUL EDİLEN OYLAMA: Domino Turnuvası
+    const p2 = {
+      id: 'prop_demo_domino',
+      type: 'create',
+      pl: { title: 'Geleneksel Kampüs Domino Turnuvası', body: 'Kafeteryada cuma akşamları ödüllü domino turnuvası düzenleme kararı.', parent: 't5', field: 'oyun' },
+      by: 'n1',
+      votes: { n1: 'e', n2: 'e', n3: 'e', n4: 'h', u1: 'e' },
+      st: 'kabul',
+      t: Date.now() - 3600000
+    };
+    S.props.push(p2);
+    await log('öneri:create', { p: p2.id, by: 'nijat', tid: null });
+    await log('oy', { p: p2.id, by: 'osman', v: 'e' });
+    await log('oy', { p: p2.id, by: 'revan', v: 'e' });
+    await log('oy', { p: p2.id, by: 'maqa', v: 'h' });
+    await log('oy', { p: p2.id, by: 'caner_dev', v: 'e' });
+    await log('sonuç', { p: p2.id, st: 'kabul', y: 4, n: 1 });
+    S.topics.push({
+      id: 't_domino_accepted',
+      title: p2.pl.title,
+      parent: 't5',
+      field: 'oyun',
+      status: 'açık',
+      hidden: false,
+      by: 'n1',
+      parts: [{ id: 'p_domino_accepted', t: p2.pl.body, by: 'n1', hidden: false }]
+    });
+
+    // 3. REDDEDİLEN OYLAMA: Sınıfta telefonların toplanması
+    const p3 = {
+      id: 'prop_demo_phone_ban',
+      type: 'close',
+      pl: { tid: 't3', body: 'Telefon kullanım konusunun tamamen kapatılması ve cihazların derste toplanması.' },
+      by: 'u4',
+      votes: { u4: 'e', u1: 'h', u3: 'h' },
+      st: 'ret',
+      t: Date.now() - 1800000
+    };
+    S.props.push(p3);
+    await log('öneri:close', { p: p3.id, by: 'can', tid: 't3' });
+    await log('oy', { p: p3.id, by: 'caner_dev', v: 'h' });
+    await log('oy', { p: p3.id, by: 'zeynep', v: 'h' });
+    await log('sonuç', { p: p3.id, st: 'ret', y: 1, n: 2 });
+
+    // 4. AÇIK OYLAMA 1: 7/24 Kütüphane
+    const p4 = {
+      id: 'prop_demo_library',
+      type: 'create',
+      pl: { title: 'Merkez Kütüphanenin 7/24 Açık Kalması ve Gece Ringi', body: 'Vize ve final haftalarında kütüphane 24 saat hizmet versin ve saat başı ring seferi konulsun.', parent: 't1', field: 'uni' },
+      by: 'u3',
+      votes: { u3: 'e', e3: 'e' },
+      st: 'açık',
+      t: Date.now() - 900000
+    };
+    S.props.push(p4);
+    await log('öneri:create', { p: p4.id, by: 'zeynep', tid: null });
+    await log('oy', { p: p4.id, by: 'tolga_dr', v: 'e' });
+
+    // 5. AÇIK OYLAMA 2: Yeni Alan
+    const p5 = {
+      id: 'prop_demo_new_field',
+      type: 'field',
+      pl: { title: 'Robotik & İHA Sistemleri', parent: 'tek' },
+      by: 'u1',
+      votes: { u1: 'e' },
+      st: 'açık',
+      t: Date.now() - 300000
+    };
+    S.props.push(p5);
+    await log('öneri:field', { p: p5.id, by: 'caner_dev', tid: null });
+
+    save();
+  } else {
+    S=s;
+  }
+
+  const savedUid = localStorage.getItem(SESSION_KEY);
+  if(savedUid){
+    const found = S.users.find(u=>u.id===savedUid);
+    if(found) me = found;
+  }
+  if(!me && S.users.length){
+    me = S.users[0];
+  }
+
+  render();
+}
+
+const anc=id=>{const r=[];let n=S.onto.find(o=>o.id==id);while(n){r.push(n.id);n=S.onto.find(o=>o.id==n.p)}return r};
+const inSub=(node,root)=>anc(node).includes(root),on=id=>S.onto.find(o=>o.id==id)?.n||'?';
+const elig=(u,t)=>!t.field?!u.exp:u.exp?(inSub(t.field,u.exp)||inSub(u.exp,t.field)):u.int.some(i=>inSub(i,t.field));
+const byId=id=>S.users.find(u=>u.id==id),tp=id=>S.topics.find(t=>t.id==id);
+const vis=t=>showH||(!t.hidden&&(!t.parent||vis(tp(t.parent))));
+const ptopic=p=>p.type=='create'?{field:p.pl.field}:p.type=='field'?{field:p.pl.parent||null}:tp(p.pl.tid);
+
+const tally=p=>TallyPipeline.run(p);
+
+const W=t=>new Set(t.toLowerCase().split(/[^a-zçğıöşü0-9]+/).filter(x=>x.length>2));
+const sim=(a,b)=>{a=W(a);b=W(b);const i=[...a].filter(x=>b.has(x)).length;return i/((a.size+b.size-i)||1)};
+
+const check=(type,pl)=>RuleChain.run(type,pl);
+
+async function propose(type,pl){
+  const e=check(type,pl);
+  if(e.length){msg=e;return render()}
+
+  if(type==='create' && pl.customParentTitle && pl.customParentTitle.trim()){
+    const cTitle = pl.customParentTitle.trim();
+    let existingParent = S.topics.find(t=>t.title.toLowerCase()===cTitle.toLowerCase());
+    if(!existingParent){
+      const newParentId = uid();
+      S.topics.push({
+        id: newParentId,
+        title: cTitle,
+        parent: null,
+        field: pl.field,
+        status: 'açık',
+        hidden: false,
+        by: me.id,
+        parts: [{id: newParentId+'p', t: '«'+cTitle+'» genel kategorisi kullanıcı önerisiyle açıldı.', by: me.id, hidden: false}]
+      });
+      await log('ana_konu_olusturuldu', {id: newParentId, title: cTitle, by: me.nick});
+      pl.parent = newParentId;
     } else {
-      localStorage.removeItem(SESS);
+      pl.parent = existingParent.id;
     }
-  } catch(e){}
-}
-
-async function log(a, d){
-  var p = S.ledger.length > 0 ? S.ledger[S.ledger.length - 1].h : '0';
-  var e = { n: S.ledger.length, t: new Date().toISOString(), a: a, d: d, p: p };
-  e.h = await sha(p + e.t + a + JSON.stringify(d));
-  S.ledger.push(e);
-}
-
-var anc = function(id){
-  var r = [];
-  var n = S.onto.find(function(o){ return o.id === id; });
-  while(n){
-    r.push(n.id);
-    n = S.onto.find(function(o){ return o.id === n.p; });
   }
-  return r;
-};
 
-var inSub = function(node, root){
-  return anc(node).includes(root);
-};
+  const p={id:uid(),type,pl,by:me.id,votes:{},st:'açık',t:Date.now()};
+  S.props.push(p);
+  await log('öneri:'+type,{p:p.id,by:me.nick,tid:pl.tid||null});
+  save();
 
-var on = function(id){
-  var found = S.onto.find(function(o){ return o.id === id; });
-  return found ? found.n : '?';
-};
+  msg=['Öneri oylamaya açıldı.'];
+  await runAiAgentEvaluator(p);
 
-var elig = function(u, t){
-  if(!t.field){ return !u.exp; }
-  if(u.exp){ return inSub(t.field, u.exp) || inSub(u.exp, t.field); }
-  return u.int.some(function(i){ return inSub(i, t.field); });
-};
-
-var byId = function(id){
-  return S.users.find(function(u){ return u.id === id; });
-};
-
-var tp = function(id){
-  return S.topics.find(function(t){ return t.id === id; });
-};
-
-var vis = function(t){
-  return showH || (!t.hidden && (!t.parent || vis(tp(t.parent))));
-};
-
-var ptopic = function(p){
-  if(p.type === 'create'){ return { field: p.pl.field }; }
-  if(p.type === 'field'){ return { field: p.pl.parent || null }; }
-  return tp(p.pl.tid);
-};
-
-function tally(p){
-  var t = ptopic(p);
-  var el = S.users.filter(function(u){ return elig(u, t); });
-  var total = el.reduce(function(s, u){ return s + (u.exp ? 10 : 1); }, 0) || 1;
-  var cap = Math.max(10, total * 0.20);
-  var bal = {};
-
-  var add = function(k, v, w){
-    bal[k] = bal[k] || { v: v, w: 0 };
-    bal[k].w += w;
-  };
-
-  el.forEach(function(u){
-    var v = p.votes[u.id];
-    if(v){
-      add(u.id, v, u.exp ? 10 : 1);
-    } else {
-      var d = S.deleg.find(function(g){ return g.from === u.id && inSub(t.field, g.field); });
-      if(d && p.votes[d.to]){
-        add(d.to, p.votes[d.to], 1);
-      }
-    }
-  });
-
-  var y = 0;
-  var n = 0;
-  Object.keys(bal).forEach(function(k){
-    var b = bal[k];
-    var w = Math.min(b.w, cap);
-    if(b.v === 'e'){ y += w; } else { n += w; }
-  });
-
-  var P = y + n;
-  var q = P >= 0.25 * total;
-  var ok = P > 0 && (y / P) > THR[p.type];
-  return { y: y, n: n, P: P, total: total, cap: cap, q: q, ok: ok };
-}
-
-var W = function(t){
-  return new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter(function(x){ return x.length > 2; }));
-};
-
-var sim = function(a, b){
-  var wa = W(a);
-  var wb = W(b);
-  var inter = Array.from(wa).filter(function(x){ return wb.has(x); }).length;
-  var union = (wa.size + wb.size - inter) || 1;
-  return inter / union;
-};
-
-function check(type, pl){
-  var e = [];
-  var txt = (pl.title || '') + ' ' + (pl.body || '');
-  if(!me){ return ['Once oturum acmalisiniz.']; }
-  if(type === 'create' && (pl.title.length < 5 || pl.title.length > 80)){ e.push('m.3 Baslik 5-80 karakter olmalidir.'); }
-  if(type === 'field' && (pl.title.length < 2 || pl.title.length > 30)){ e.push('m.3 Alan adi 2-30 karakter olmalidir.'); }
-  if(type === 'field' && S.onto.some(function(o){ return o.n.toLowerCase() === pl.title.toLowerCase(); })){ e.push('m.5 Bu alan zaten tanimli.'); }
-  if((type === 'create' && pl.body.length < 20) || (type === 'edit' && pl.body.length < 10)){ e.push('m.3 Gerekce metni cok kisa.'); }
-  if((pl.body || '').length > 600){ e.push('m.3 Metin 600 karakteri asamaz.'); }
-  if(/aptal|salak|gerizekal|ahmak/i.test(txt)){ e.push('m.2 Hakaret iceren dil kullanilamaz.'); }
-  if(/kalici\s*sil|fiziksel\s*sil/i.test(txt)){ e.push('m.1 Degismez kurallara aykiri oneri.'); }
-  if(S.props.filter(function(p){ return p.by === me.id && p.st === 'acik'; }).length >= 3){ e.push('m.4 En fazla 3 acik oneri bulunabilir.'); }
-  if(type === 'create'){
-    var d = S.topics.find(function(t){ return !t.hidden && sim(t.title, pl.title) >= 0.6; });
-    if(d){ e.push('m.5 Benzer konu var: ' + d.title); }
-  }
-  var f = pl.field || (tp(pl.tid) ? tp(pl.tid).field : null);
-  if(f && !elig(me, { field: f })){ e.push('m.6 Bu alanin uyesi degilsiniz.'); }
-  if(pl.tid && tp(pl.tid) && tp(pl.tid).status === 'kapali'){ e.push('Bu konu kapatilmistir.'); }
-  return e;
+  tab='props';
+  render();
 }
 
 async function runAiAgentEvaluator(p){
-  var t = ptopic(p);
-  if(t && (inSub(t.field, 'fb') || inSub(t.field, 'spor'))){
-    var ai = S.users.find(function(u){ return u.id === 'e2'; });
-    if(ai && !p.votes[ai.id]){
-      var txt = ((p.pl.title || '') + ' ' + (p.pl.body || '')).toLowerCase();
-      var voteVal = txt.includes('iptal') ? 'h' : 'e';
-      p.votes[ai.id] = voteVal;
-      await log('oy', { p: p.id, by: ai.nick, v: voteVal, note: 'Claude Otonom Oy' });
-      return true;
-    }
+  const t=ptopic(p);
+  if(!t || !t.field) return;
+
+  const aiAgent = S.users.find(u=>u.ai && u.exp==='fb');
+  if(aiAgent && (inSub(t.field, 'spor') || inSub('spor', t.field))){
+    const txt = ((p.pl.title||'') + ' ' + (p.pl.body||'')).toLowerCase();
+    const isDestructive = /kavga|iptal|yetkisiz|hile/i.test(txt);
+    const voteChoice = isDestructive ? 'h' : 'e';
+    p.votes[aiAgent.id] = voteChoice;
+    await log('ai_otonom_oy', {
+      p: p.id,
+      ai: aiAgent.nick,
+      v: voteChoice,
+      sebep: isDestructive ? 'Spor ahlakına ve kurallara aykırı unsurlar tespit edildi' : 'Yönetmelik ve spor lojistiğine uygun bulundu'
+    });
+    save();
+    msg.push(`🤖 Claude Futbol-YZ otonom olarak devreye girdi ve oylamaya 10 puanlık "${voteChoice==='e'?'Evet':'Hayır'}" oyu verdi.`);
   }
-  return false;
 }
 
-async function propose(type, pl){
-  var e = check(type, pl);
-  if(e.length){ msg = e; render(); return; }
-  var p = { id: uid(), type: type, pl: pl, by: me.id, votes: {}, st: 'acik', t: Date.now() };
-  S.props.push(p);
-  await log('oneri:' + type, { p: p.id, by: me.nick, tid: pl.tid || null });
-  var aiDid = await runAiAgentEvaluator(p);
-  save();
-  msg = ['Oneri oylamaya sunuldu.' + (aiDid ? ' Claude Futbol-YZ otonom oy kullandi.' : '')];
-  tab = 'props';
-  render();
-}
+const desc=p=>({
+  field:'Yeni alan: «'+esc(p.pl.title)+'»',
+  create:'Yeni konu: «'+esc(p.pl.title)+'»',
+  edit:'«'+esc(tp(p.pl.tid)?.title)+'» için ek karar metni',
+  delPart:'«'+esc(tp(p.pl.tid)?.title)+'» metninden bir parçanın gizlenmesi',
+  delete:'«'+esc(tp(p.pl.tid)?.title)+'» konusunun gizlenmesi (silme)',
+  close:'«'+esc(tp(p.pl.tid)?.title)+'» konusunun kapatılması'
+})[p.type];
 
-var desc = function(p){
-  if(p.type === 'field'){ return 'Alan Teklifi: ' + (p.pl.title || ''); }
-  if(p.type === 'create'){ return 'Yeni Konu: ' + (p.pl.title || ''); }
-  if(p.type === 'edit'){ return 'Karar Metni Degisikligi'; }
-  if(p.type === 'delPart'){ return 'Metin Parcasi Gizleme'; }
-  if(p.type === 'delete'){ return 'Konunun Arsivlenmesi'; }
-  if(p.type === 'close'){ return 'Konunun Kapatilmasi'; }
-  return 'Oneri';
-};
-
-async function vote(id, v){
-  var p = S.props.find(function(x){ return x.id === id; });
-  if(!me || !p || p.st !== 'acik' || !elig(me, ptopic(p))){ return; }
-  p.votes[me.id] = v;
-  await log('oy', { p: id, by: me.nick, v: v });
+async function vote(id,v){
+  const p=S.props.find(x=>x.id==id);
+  if(!me||p.st!='açık'||!elig(me,ptopic(p)))return;
+  p.votes[me.id]=v;
+  await log('oy',{p:id,by:me.nick,v});
   save();
   render();
 }
 
-async function fin(id, silent){
-  var p = S.props.find(function(x){ return x.id === id; });
-  var r = tally(p);
+async function fin(id,q){
+  const p=S.props.find(x=>x.id==id),r=tally(p);
   if(!r.q){
-    if(!silent){ msg = ['Katilim baraji asilmadi.']; render(); }
+    if(!q){
+      msg=['Katılım %25’in altında ('+r.P+'/'+r.total+' puan); oylama açık kalır. Uzman veya YZ oyu bekleniyor.'];
+      render();
+    }
     return r;
   }
-  p.st = r.ok ? 'kabul' : 'ret';
-  var pl = p.pl;
+
+  p.st=r.ok?'kabul':'ret';
+  const pl=p.pl;
   if(r.ok){
-    if(p.type === 'field'){ S.onto.push({ id: uid(), n: pl.title, p: pl.parent || null }); }
-    if(p.type === 'create'){ S.topics.push({ id: uid(), title: pl.title, parent: pl.parent || null, field: pl.field, status: 'acik', hidden: false, by: p.by, parts: [{ id: uid(), t: pl.body, by: p.by, hidden: false }] }); }
-    var t = tp(pl.tid);
-    if(t){
-      if(p.type === 'edit'){ t.parts.push({ id: uid(), t: pl.body, by: p.by, hidden: false }); }
-      if(p.type === 'delPart'){
-        var foundPart = t.parts.find(function(x){ return x.id === pl.part; });
-        if(foundPart){ foundPart.hidden = true; }
-      }
-      if(p.type === 'delete'){ t.hidden = true; }
-      if(p.type === 'close'){ t.status = 'kapali'; }
-    }
+    if(p.type=='field')S.onto.push({id:uid(),n:pl.title,p:pl.parent||null});
+    if(p.type=='create')S.topics.push({id:uid(),title:pl.title,parent:pl.parent||null,field:pl.field,status:'açık',hidden:false,by:p.by,parts:[{id:uid(),t:pl.body,by:p.by,hidden:false}]});
+    const t=tp(pl.tid);
+    if(p.type=='edit')t.parts.push({id:uid(),t:pl.body,by:p.by,hidden:false});
+    if(p.type=='delPart')t.parts.find(x=>x.id==pl.part).hidden=true;
+    if(p.type=='delete')t.hidden=true;
+    if(p.type=='close')t.status='kapalı';
   }
-  await log('sonuc', { p: id, st: p.st, y: r.y, n: r.n });
+
+  await log('sonuç',{p:id,st:p.st,y:r.y,n:r.n});
   save();
-  if(!silent){ msg = ['Oylama Sonuclandi: ' + (r.ok ? 'KABUL EDILDI' : 'REDDEDILDI')]; render(); }
+  if(!q){
+    msg=['Oylama sonuçlandı: '+(r.ok?'KABUL':'RET')];
+    render();
+  }
   return r;
 }
 
 async function reg(){
-  var g = function(i){ return $('#' + i).value.trim(); };
-  var intEls = Array.from(document.querySelectorAll('.ii:checked'));
-  var intArr = intEls.map(function(x){ return x.value; });
-  if(g('rd') && !intArr.includes('diger')){ intArr.push('diger'); }
+  const g=i=>$('#'+i).value.trim(),int=[...document.querySelectorAll('.ii:checked')].map(x=>x.value);
+  if(g('rd')&&!int.includes('diger'))int.push('diger');
+  const e=[];
+  ['rn','rs','rb','ra','rk'].forEach(i=>{if(!g(i))e.push('Tüm alanlar zorunlu.')});
+  if($('#rp').value.length<8)e.push('Şifre en az 8 karakter olmalı.');
+  if(S.users.some(u=>u.nick==g('rk')))e.push('Takma ad kullanılıyor.');
+  if(!int.length)e.push('En az bir ilgi alanı seç.');
+  if(e.length){msg=[...new Set(e)];return render()}
 
-  var e = [];
-  ['rn', 'rs', 'rb', 'ra', 'rk'].forEach(function(i){
-    if(!g(i)){ e.push('Tum alanlar zorunludur.'); }
-  });
-  if($('#rp').value.length < 8){ e.push('Sifre en az 8 karakter olmalidir.'); }
-  if(S.users.some(function(u){ return u.nick.toLowerCase() === g('rk').toLowerCase(); })){ e.push('Bu takma ad kayitli.'); }
-  if(intArr.length < 3){ e.push('En az 3 ilgi alani seciniz.'); }
-  if(e.length){ msg = Array.from(new Set(e)); render(); return; }
-
-  var salt = uid();
-  var u = {
-    id: uid(),
-    name: g('rn'),
-    sur: g('rs'),
-    birth: g('rb'),
-    addr: g('ra'),
-    nick: g('rk'),
-    salt: salt,
-    ph: await sha(salt + $('#rp').value),
-    int: intArr,
-    other: g('rd')
-  };
+  const salt=uid(),u={id:uid(),name:g('rn'),sur:g('rs'),birth:g('rb'),addr:g('ra'),nick:g('rk'),salt,ph:await sha(salt+$('#rp').value),int,other:g('rd'),demo:1};
   S.users.push(u);
-  me = u;
-  await log('kayit', { nick: u.nick });
+  me=u;
+  await log('kayıt',{nick:u.nick});
   save();
-  msg = ['Kayit basarili: @' + u.nick];
-  tab = 'topics';
+  msg=['Hoş geldin @'+u.nick+'! Hesabın başarıyla oluşturuldu.'];
+  tab='topics';
   render();
 }
 
 async function login(){
-  var nickInput = $('#ln').value.trim();
-  var u = S.users.find(function(x){ return x.nick === nickInput; });
-  if(!u || !u.ph || u.ph !== await sha(u.salt + $('#lp').value)){
-    msg = ['Hatali giris.']; render(); return;
+  const u=S.users.find(x=>x.nick==$('#ln').value.trim());
+  if(!u||!u.ph||u.ph!=await sha(u.salt+$('#lp').value)){
+    msg=['Takma ad veya şifre hatalı.'];
+    return render();
   }
-  me = u;
-  msg = ['Giris yapildi: @' + u.nick];
-  tab = 'topics';
+  me=u;
+  msg=['Giriş yapıldı: @'+me.nick];
   save();
+  tab='topics';
   render();
 }
 
-function loginAs(id){
-  me = byId(id);
-  msg = ['Aktif: @' + me.nick];
+const loginAs=id=>{
+  me=byId(id);
   save();
+  msg=['Oturum açıldı: @'+me.nick+' ('+me.name+' '+me.sur+')'];
+  tab='topics';
   render();
-}
+};
 
-function logout(){
-  me = null;
+const logout=()=>{
+  me=null;
   save();
-  msg = ['Cikis yapildi.'];
-  tab = 'acc';
+  msg=['Oturum kapatıldı.'];
+  tab='acc';
   render();
-}
+};
 
 async function assign(){
-  if(!me){ return; }
-  var f = $('#df').value;
-  var to = $('#dt').value;
-  S.deleg = S.deleg.filter(function(g){ return !(g.from === me.id && g.field === f); });
-  S.deleg.push({ from: me.id, to: to, field: f });
-  await log('delegasyon', { from: me.nick, to: byId(to).nick, field: f });
+  if(!me)return;
+  const f=$('#df').value,to=$('#dt').value;
+  S.deleg=S.deleg.filter(g=>!(g.from==me.id&&g.field==f));
+  S.deleg.push({from:me.id,to,field:f});
+  await log('delegasyon',{from:me.nick,to:byId(to).nick,f});
   save();
-  msg = ['Oy devredildi.'];
+  msg=['Oyunuz @'+byId(to).nick+' adlı aktöre başarıyla devredildi.'];
   render();
 }
 
-async function newTopicFlex(){
-  var parentId = $('#np').value || null;
-  var customParent = $('#ncp').value.trim();
-  var f = $('#nf').value;
+async function newTopic(){
+  const parentVal = $('#np').value;
+  const customParentVal = $('#npc') ? $('#npc').value.trim() : '';
 
-  if(customParent){
-    var existing = S.topics.find(function(t){ return t.title.toLowerCase() === customParent.toLowerCase(); });
-    if(!existing){
-      existing = {
-        id: uid(),
-        title: customParent,
-        parent: null,
-        field: f,
-        status: 'acik',
-        hidden: false,
-        by: me.id,
-        parts: [{ id: uid(), t: 'Kullanici kategorisi.', by: me.id, hidden: false }]
-      };
-      S.topics.push(existing);
-      await log('ust-konu', { id: existing.id, title: existing.title });
-    }
-    parentId = existing.id;
-  }
-  await propose('create', { title: $('#nt').value.trim(), body: $('#nb').value.trim(), parent: parentId, field: f });
+  await propose('create',{
+    title:$('#nt').value.trim(),
+    body:$('#nb').value.trim(),
+    parent: parentVal || null,
+    customParentTitle: customParentVal,
+    field:$('#nf').value
+  });
 }
 
 async function domino(){
-  var userNicks = ['nijat', 'osman', 'revan', 'maqa'];
-  var U = userNicks.map(function(n){ return S.users.find(function(u){ return u.nick === n; }); });
-  var prev = me;
-  me = U[0];
-  var pl = { title: 'Bahar Donemi Domino Turnuvasi', body: 'Kampus domino ve akil oyunlari etkinligi.', parent: 't5', field: 'oyun' };
-  var p = { id: uid(), type: 'create', pl: pl, by: me.id, votes: {}, st: 'acik', t: Date.now() };
-  S.props.push(p);
-  await log('oneri:create', { p: p.id, by: me.nick });
+  const U=['nijat','osman','revan','maqa'].map(n=>S.users.find(u=>u.nick==n)),prev=me;
+  me=U[0];
+  const pl={title:'Hızlı Domino Kararı (Canlı Test)',body:'Kampüs kafeteryasında akşam ödüllü domino turnuvası düzenleme önerisi.',parent:'t5',field:'oyun'},e=check('create',pl);
+  if(e.length){me=prev;msg=e;return render()}
 
-  var out = [];
-  for(var i = 0; i < U.length; i++){
-    var u = U[i];
-    var v = Math.random() < 0.3 ? 'h' : 'e';
-    p.votes[u.id] = v;
-    await log('oy', { p: p.id, by: u.nick, v: v });
-    out.push(u.nick + ': ' + (v === 'e' ? 'evet' : 'hayir'));
+  const p={id:uid(),type:'create',pl,by:me.id,votes:{},st:'açık',t:Date.now()};
+  S.props.push(p);
+  await log('öneri:create',{p:p.id,by:me.nick,tid:null});
+
+  const out=[];
+  for(const u of U){
+    const v=Math.random()<.5?'e':'h';
+    p.votes[u.id]=v;
+    await log('oy',{p:p.id,by:u.nick,v});
+    out.push(u.nick+': '+(v=='e'?'evet':'hayır'));
   }
-  await fin(p.id, true);
-  me = prev;
+
+  await fin(p.id,true);
+  me=prev;
   save();
-  msg = ['Domino Testi: ' + out.join(' · '), 'Sonuc: ' + (p.st === 'kabul' ? 'KABUL' : 'RET')];
-  tab = 'props';
+  msg=['«Domino Kararı» önerisi açıldı. Rastgele oylar → '+out.join(' · '),'Sonuç: '+(p.st=='kabul'?'KABUL (Konu eklendi)':'RET (Yeterli çoğunluk çıkmadı)')];
+  tab='props';
   render();
 }
+
+const go=t=>{tab=t;msg=[];open=null;render()};
 
 async function verify(){
-  var p = '0';
-  var ok = true;
-  for(var i = 0; i < S.ledger.length; i++){
-    var e = S.ledger[i];
-    var computed = await sha(p + e.t + e.a + JSON.stringify(e.d));
-    if(e.p !== p || e.h !== computed){
-      ok = false;
+  let p='0',ok=true;
+  for(const e of S.ledger){
+    if(e.p!=p||e.h!=await sha(p+e.t+e.a+JSON.stringify(e.d))){
+      ok=false;
       break;
     }
-    p = e.h;
+    p=e.h;
   }
-  msg = [ok ? 'Dagitik Defter Dogrulandi: ' + S.ledger.length + ' blok, zincir BUTUN.' : 'UYARI: Defter bozulmus!'];
+  msg=[ok?'✅ Defter başarıyla doğrulandı: Toplam '+S.ledger.length+' blok zinciri eksiksiz ve kriptografik olarak bütün.':'❌ UYARI: Defter blok zinciri bozulmuş!'];
   render();
 }
 
-var opts = function(a, sel){
-  return a.map(function(pair){
-    var v = pair[0];
-    var l = pair[1];
-    return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(l) + '</option>';
-  }).join('');
-};
-
-var ontoOpts = function(sel){
-  var list = S.onto.map(function(o){
-    var level = anc(o.id).length - 1;
-    var prefix = '';
-    for(var i = 0; i < level; i++){ prefix += '- '; }
-    return [o.id, prefix + o.n];
-  });
-  return opts(list, sel);
-};
+const opts=(a,sel)=>a.map(([v,l])=>`<option value="${esc(v)}"${v==sel?' selected':''}>${esc(l)}</option>`).join('');
+const ontoOpts=sel=>opts(S.onto.map(o=>[o.id,'— '.repeat(anc(o.id).length-1)+o.n]),sel);
 
 function bar(r){
-  var t = r.y + r.n || 1;
-  return '<div class="bar"><span style="width:' + (r.y / t * 100) + '%;background:var(--ac)"></span><span style="width:' + (r.n / t * 100) + '%;background:var(--no)"></span></div>';
+  const t=r.y+r.n||1;
+  return`<div class="bar" role="img" aria-label="Evet ${r.y}, Hayır ${r.n}"><span style="width:${r.y/t*100}%;background:var(--ac)"></span><span style="width:${r.n/t*100}%;background:var(--no)"></span></div>`;
 }
 
-function tree(parent, d){
-  var filtered = S.topics.filter(function(t){ return (t.parent || null) === parent && vis(t); });
-  return filtered.map(function(t){
-    var n = S.props.filter(function(p){ return p.st === 'acik' && p.pl.tid === t.id; }).length;
-    var badge = n ? '<span class="tag tag-ok">' + n + ' Oylama</span>' : '';
-    var closedTag = t.status === 'kapali' ? '<span class="tag tag-no">kapali</span>' : '';
-    var hiddenTag = t.hidden ? '<span class="tag">arsivlendi</span>' : '';
-    return '<div class="card ind" style="--d:' + d + '">' +
-      '<div class="row">' +
-        '<button onclick="open=\'' + t.id + '\';render()"><b>' + esc(t.title) + '</b></button>' +
-        '<span class="tag">' + esc(on(t.field)) + '</span>' +
-        closedTag + hiddenTag + badge +
-      '</div>' +
-    '</div>' + tree(t.id, d + 1);
+function tree(parent,d){
+  return S.topics.filter(t=>(t.parent||null)==parent&&vis(t)).map(t=>{
+    const n=S.props.filter(p=>p.st=='açık'&&p.pl.tid==t.id).length;
+    return`<div class="card ind" style="--d:${d}"><div class="row"><button onclick="open='${t.id}';render()"><b>${esc(t.title)}</b></button><span class="tag">${esc(on(t.field))}</span>${t.status=='kapalı'?'<span class="tag">kapalı</span>':''}${t.hidden?'<span class="tag">gizli</span>':''}${n?`<span class="tag">${n} açık oylama</span>`:''}</div></div>`+tree(t.id,d+1);
   }).join('');
 }
 
 function detail(t){
-  var can = me && elig(me, t) && t.status === 'acik';
-  var partsHtml = t.parts.filter(function(p){ return showH || !p.hidden; }).map(function(p){
-    var author = byId(p.by);
-    var authorNick = author ? author.nick : 'anonim';
-    var delBtn = (can && !p.hidden) ? '<button style="margin-top:4px" onclick="propose(\'delPart\',{tid:\'' + t.id + '\',part:\'' + p.id + '\'})">Gizlemeyi Oyla</button>' : '';
-    return '<div class="part ' + (p.hidden ? 'h' : '') + '">' +
-      esc(p.t) +
-      '<div class="mu">Yazar: @' + esc(authorNick) + ' ' + (p.hidden ? '(Gizlendi)' : '') + '</div>' +
-      delBtn +
-    '</div>';
-  }).join('');
-
-  var actionsHtml = can ? (
-    '<div class="card">' +
-      '<h3>Ek Karar Metni Oner</h3>' +
-      '<textarea id="eb" rows="3"></textarea>' +
-      '<div class="row">' +
-        '<button class="pri" onclick="propose(\'edit\',{tid:\'' + t.id + '\',body:$(\'#eb\').value.trim()})">Eklemeyi Oyla</button>' +
-        '<button class="no" onclick="propose(\'close\',{tid:\'' + t.id + '\'})">Kapatmayi Oyla</button>' +
-        '<button class="no" onclick="propose(\'delete\',{tid:\'' + t.id + '\'})">Arsivlemeyi Oyla</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="card">' +
-      '<h3>Yeni Alt Konu Ac</h3>' +
-      '<label for="st">Baslik</label><input id="st">' +
-      '<label for="sf">Alan</label><select id="sf">' + ontoOpts(t.field) + '</select>' +
-      '<label for="sb">Gerekce</label><textarea id="sb" rows="2"></textarea>' +
-      '<button class="pri" onclick="propose(\'create\',{title:$(\'#st\').value.trim(),body:$(\'#sb\').value.trim(),parent:\'' + t.id + '\',field:$(\'#sf\').value})">Alt Konuyu Oyla</button>' +
-    '</div>'
-  ) : '<p class="mu">Oneri yapmak icin ilgili alana uye olmalisiniz.</p>';
-
-  var eligCount = S.users.filter(function(u){ return elig(u, t); }).length;
-  return '<button onclick="open=null;render()">Konu Listesine Don</button>' +
-    '<div class="card" style="margin-top:10px">' +
-      '<h2>' + esc(t.title) + '</h2>' +
-      '<div class="row">' +
-        '<span class="tag">' + esc(on(t.field)) + '</span>' +
-        '<span class="tag">' + t.status + '</span>' +
-        '<span class="mu">Secmen: ' + eligCount + ' kisi</span>' +
-      '</div>' +
-    '</div>' +
-    '<h3>Karar Metni</h3>' +
-    partsHtml +
-    actionsHtml;
+  const can=me&&elig(me,t)&&t.status=='açık';
+  return`<button onclick="open=null;render()">‹ Konulara dön</button>
+  <div class="card">
+    <h2>${esc(t.title)}</h2>
+    <div class="row"><span class="tag">${esc(on(t.field))}</span><span class="tag">${t.status}</span><span class="mu">Oy hakkı olanlar: ${S.users.filter(u=>elig(u,t)).length} kişi</span></div>
+  </div>
+  <h3>Karar metni (Metin Alanı)</h3>
+  ${t.parts.filter(p=>showH||!p.hidden).map(p=>`<div class="part ${p.hidden?'h':''}">
+    ${esc(p.t)}
+    <div class="mu">Yazar: @${esc(byId(p.by)?.nick||'anonim')}${p.hidden?' · (Oylamayla gizlenmiş, defterde saklı)':''}</div>
+    ${can&&!p.hidden?`<button onclick="propose('delPart',{tid:'${t.id}',part:'${p.id}'})">Bu parçanın gizlenmesini öner (Oyla)</button>`:''}
+  </div>`).join('')}
+  ${can?`<div class="card">
+    <label for="eb">Karar metnine ekleme öner</label>
+    <textarea id="eb" rows="3" placeholder="Yeni karar veya düzeltme metni giriniz..."></textarea>
+    <div class="row">
+      <button class="pri" onclick="propose('edit',{tid:'${t.id}',body:$('#eb').value.trim()})">Metni oylamaya sun</button>
+      <button class="no" onclick="propose('close',{tid:'${t.id}'})">Konuyu kapatmayı öner</button>
+      <button class="no" onclick="propose('delete',{tid:'${t.id}'})">Konuyu gizlemeyi (silmeyi) öner</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bu konuya alt konu ekle</h3>
+    <label for="st">Alt konu başlığı</label>
+    <input id="st" placeholder="Örn: Ders notlarının paylaşım kuralları">
+    <label for="sf">İlgili Alan</label>
+    <select id="sf">${ontoOpts(t.field)}</select>
+    <label for="sb">Başlangıç metni</label>
+    <textarea id="sb" rows="2" placeholder="Gerekçe ve alt konu detayları..."></textarea>
+    <button class="pri" onclick="propose('create',{title:$('#st').value.trim(),body:$('#sb').value.trim(),parent:'${t.id}',field:$('#sf').value})">Alt konuyu oylamaya sun</button>
+  </div>`:'<p class="mu">Bu konuda öneri yapmak için alanın üyesi olarak giriş yapmalısın ve konu açık olmalıdır.</p>'}`;
 }
 
-var V = {
-  acc: function(){
-    var demoUsersHtml = S.users.filter(function(u){ return u.demo; }).map(function(u){
-      var isMe = me && me.id === u.id;
-      return '<button class="' + (isMe ? 'pri' : '') + '" onclick="loginAs(\'' + u.id + '\')">@' + esc(u.nick) + '</button>';
-    }).join('');
+const V={
+  acc(){
+    return`
+    <div class="card" style="border-left: 5px solid var(--ac); background: var(--hl);">
+      <h2>⚡ Hızlı Demo Girişi (Tek Tıkla Oturum Aç)</h2>
+      <p class="mu">Aşağıdaki butonlara tıklayarak istediğin kullanıcının, uzmanın veya YZ ajanının yerine anında geçebilirsin:</p>
+      
+      <div style="margin-bottom:10px;">
+        <span class="mu" style="font-weight:600;display:block;margin-bottom:4px;">Bilirkişiler ve Yapay Zekâ (10 Oy Gücü):</span>
+        <div class="row">
+          ${S.users.filter(u=>u.exp).map(u=>`
+            <button class="badge-btn ${u.ai?'tag ai':'tag exp'}" onclick="loginAs('${u.id}')">
+              ${u.ai?'🤖':'🎓'} <b>${esc(u.name)}</b> (${esc(on(u.exp))})
+            </button>
+          `).join('')}
+        </div>
+      </div>
 
-    var activeHtml = me ? (
-      '<div class="card">' +
-        '<h2>Aktif Oturum: @' + esc(me.nick) + '</h2>' +
-        '<p class="mu">Ad Soyad: ' + esc(me.name + ' ' + me.sur) + ' - Oy Gucu: <b>' + (me.exp ? 10 : 1) + ' Puan</b></p>' +
-        '<p class="mu">Ilgi Alanlari: ' + (me.int.map(on).join(' - ') || '-') + '</p>' +
-        '<button class="no" onclick="logout()">Oturumu Kapat</button>' +
-      '</div>'
-    ) : (
-      '<div class="grid">' +
-        '<div class="card">' +
-          '<h2>Giris Yap</h2>' +
-          '<label for="ln">Takma Ad</label><input id="ln">' +
-          '<label for="lp">Sifre</label><input id="lp" type="password">' +
-          '<button class="pri" onclick="login()">Oturum Ac</button>' +
-        '</div>' +
-        '<div class="card">' +
-          '<h2>Yeni Kayit</h2>' +
-          '<div class="grid">' +
-            '<div><label for="rn">Ad</label><input id="rn"></div>' +
-            '<div><label for="rs">Soyad</label><input id="rs"></div>' +
-          '</div>' +
-          '<div class="grid">' +
-            '<div><label for="rb">Dogum Tarihi</label><input id="rb" type="date" value="2001-05-15"></div>' +
-            '<div><label for="rk">Takma Ad</label><input id="rk"></div>' +
-          '</div>' +
-          '<label for="ra">Adres</label><input id="ra">' +
-          '<label for="rp">Sifre (Min 8 Karakter)</label><input id="rp" type="password" value="demo12345">' +
-          '<label>Ilgi Alanlari</label>' +
-          '<div class="row">' +
-            S.onto.map(function(o){
-              return '<label><input class="ii" style="width:auto" type="checkbox" value="' + o.id + '"> ' + esc(o.n) + '</label>';
-            }).join('') +
-          '</div>' +
-          '<label for="rd">Diger</label><input id="rd">' +
-          '<button class="pri" onclick="reg()">Kaydi Tamamla</button>' +
-        '</div>' +
-      '</div>'
-    );
+      <div>
+        <span class="mu" style="font-weight:600;display:block;margin-bottom:4px;">Demo Üyeler (Zengin İlgi Alanları & Hazır Delegasyonlar):</span>
+        <div class="row">
+          ${S.users.filter(u=>!u.exp).map(u=>`
+            <button onclick="loginAs('${u.id}')">
+              👤 @${esc(u.nick)} <span class="mu">(${u.int.slice(0,2).map(on).join(',')}+)</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
 
-    return '<div class="card" style="border-left:4px solid var(--ac)">' +
-      '<h2>Hizli Demo Girisi</h2>' +
-      '<div class="row" style="margin-bottom:10px">' +
-        '<button class="on" onclick="loginAs(\'e2\')">Claude (Futbol-YZ)</button>' +
-        '<button class="on" onclick="loginAs(\'e1\')">Prof. Ayse (Spor)</button>' +
-        '<button class="on" onclick="loginAs(\'e3\')">Dr. Tolga (Teknoloji)</button>' +
-      '</div>' +
-      '<div class="row" style="margin-bottom:12px">' +
-        demoUsersHtml +
-      '</div>' +
-      '<div class="row">' +
-        '<button class="pri" onclick="domino()">Domino Test Senaryosu</button>' +
-        '<button onclick="try{localStorage.removeItem(KEY);localStorage.removeItem(SESS)}catch(e){};location.reload()">Verileri Sifirla</button>' +
-      '</div>' +
-    '</div>' + activeHtml;
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln);" class="row">
+        <button class="pri" onclick="domino()">🎲 Canlı Rastgele Oylama Senaryosu Çalıştır</button>
+        <button onclick="try{localStorage.removeItem(KEY);localStorage.removeItem(SESSION_KEY)}catch(e){};location.reload()">🔄 Verileri Sıfırla</button>
+      </div>
+    </div>
+
+    ${me?`
+      <div class="card">
+        <h2>Aktif Oturum: @${esc(me.nick)} ${me.exp?'<span class="tag exp">Bilirkişi</span>':''} ${me.ai?'<span class="tag ai">AI Ajanı</span>':''}</h2>
+        <div class="grid">
+          <div><label>Ad Soyad</label><div><b>${esc(me.name)}${esc(me.sur)}</b></div></div>
+          <div><label>Doğum Tarihi</label><div>${esc(me.birth)}</div></div>
+          <div><label>Oy Gücü</label><div><b>${me.exp?'10x (Bilirkişi / YZ)':'1x (Standart Birey)'}</b></div></div>
+          <div><label>Adres</label><div>${esc(me.addr)}</div></div>
+        </div>
+        <div style="margin-top:10px;">
+          <label>Kayıtlı İlgi Alanları (${me.int.length} Alan):</label>
+          <div class="row" style="margin-top:4px;">
+            ${me.int.map(i=>`<span class="tag">✓ ${esc(on(i))}</span>`).join(' ')}
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="no" onclick="logout()">Oturumu Kapat</button>
+        </div>
+      </div>
+    `:`
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <div class="card">
+          <h2>Giriş Yap</h2>
+          <label for="ln">Takma ad</label>
+          <input id="ln" placeholder="Örn: caner_dev">
+          <label for="lp">Şifre</label>
+          <input id="lp" type="password" placeholder="Şifreniz">
+          <button class="pri" onclick="login()">Giriş yap</button>
+          <span class="mu" style="margin-left:8px;">Varsayılan: demo12345</span>
+        </div>
+
+        <div class="card">
+          <h2>Yeni Kayıt Ol</h2>
+          <div class="grid">
+            <div><label for="rn">Ad</label><input id="rn" placeholder="Adınız"></div>
+            <div><label for="rs">Soyad</label><input id="rs" placeholder="Soyadınız"></div>
+          </div>
+          <div class="grid">
+            <div><label for="rb">Doğum tarihi</label><input id="rb" type="date" value="2000-01-01"></div>
+            <div><label for="rk">Takma ad</label><input id="rk" placeholder="forum_rumuzu"></div>
+          </div>
+          <label for="ra">İkamet Adresi</label>
+          <input id="ra" placeholder="Açık adres...">
+          <label for="rp">Şifre (en az 8 karakter)</label>
+          <input id="rp" type="password" placeholder="••••••••">
+          
+          <label>İlgi Alanların (En az 1 tane seçiniz):</label>
+          <div class="row" style="max-height:130px;overflow-y:auto;border:1px solid var(--ln);padding:6px;border-radius:6px;margin-bottom:8px;">
+            ${S.onto.map(o=>`<label style="font-size:.85rem;display:flex;align-items:center;gap:4px;"><input class="ii" style="width:auto;margin:0" type="checkbox" value="${o.id}"> ${esc(o.n)}</label>`).join('')}
+          </div>
+          <label for="rd">Diğer İlgi Alanı (isteğe bağlı)</label>
+          <input id="rd" placeholder="Varsa belirtiniz">
+          <button class="pri" onclick="reg()">Kayıt Ol ve Oturum Aç</button>
+          <p class="mu">Şifreniz tuzlanıp SHA-256 ile kriptografik olarak özetlenir. Kişisel bilgileriniz gizli tutulur, sadece takma adınız görünür.</p>
+        </div>
+      </div>
+    `}`;
   },
 
-  panel: function(){
-    var finished = S.props.filter(function(p){ return p.st !== 'acik'; });
-    var accepted = finished.filter(function(p){ return p.st === 'kabul'; }).length;
-    var consensusRate = finished.length > 0 ? (Math.round(accepted / finished.length * 100) + '%') : '-';
+  panel(){
+    const f=S.props.filter(p=>p.st!='açık'),a=f.filter(p=>p.st=='kabul').length;
+    const hot=[...S.topics].filter(vis).sort((x,y)=>S.props.filter(p=>p.pl.tid==y.id).length-S.props.filter(p=>p.pl.tid==x.id).length).slice(0,5);
+    return`
+    <div class="grid">
+      <div class="card stat"><b>${S.users.length}</b>kayıtlı kullanıcı</div>
+      <div class="card stat"><b>${S.topics.filter(vis).length}</b>görünür konu</div>
+      <div class="card stat"><b>${S.props.filter(p=>p.st=='açık').length}</b>açık oylama</div>
+      <div class="card stat"><b>${f.length?Math.round(a/f.length*100)+'%':'—'}</b>kabul oranı</div>
+      <div class="card stat"><b>${S.ledger.length}</b>blok zincir kaydı</div>
+    </div>
 
-    var hotTopics = S.topics.slice().filter(vis).sort(function(x, y){
-      var countX = S.props.filter(function(p){ return p.pl.tid === x.id; }).length;
-      var countY = S.props.filter(function(p){ return p.pl.tid === y.id; }).length;
-      return countY - countX;
-    }).slice(0, 5);
+    <h2>🔥 En Hareketli Müzakereler & Konular</h2>
+    ${hot.map(t=>`
+      <div class="card row" style="justify-content:space-between">
+        <div>
+          <button onclick="tab='topics';open='${t.id}';render()"><b>${esc(t.title)}</b></button>
+          <span class="tag">${esc(on(t.field))}</span>
+        </div>
+        <span class="mu">${S.props.filter(p=>p.pl.tid==t.id).length} öneri / oylama işlemi</span>
+      </div>
+    `).join('')}
 
-    var hotHtml = hotTopics.map(function(t){
-      return '<div class="card row" style="justify-content:space-between">' +
-        '<div><b>' + esc(t.title) + '</b> <span class="tag">' + esc(on(t.field)) + '</span></div>' +
-        '<button onclick="tab=\'topics\';open=\'' + t.id + '\';render()">Goruntule</button>' +
-      '</div>';
-    }).join('');
-
-    return '<div class="grid">' +
-      '<div class="card stat"><b>' + S.users.length + '</b>Secmen</div>' +
-      '<div class="card stat"><b>' + S.topics.filter(vis).length + '</b>Konu</div>' +
-      '<div class="card stat"><b>' + S.props.filter(function(p){ return p.st === 'acik'; }).length + '</b>Acik Oylama</div>' +
-      '<div class="card stat"><b>' + consensusRate + '</b>Kabul Orani</div>' +
-      '<div class="card stat"><b>' + S.ledger.length + '</b>Blok</div>' +
-    '</div>' +
-    '<h2>Hareketli Konular</h2>' +
-    hotHtml;
+    ${me?`
+      <h2>📬 Oyunu Bekleyen Oylamalar (@${esc(me.nick)})</h2>${S.props.filter(p=>p.st=='açık'&&elig(me,ptopic(p))&&!p.votes[me.id]).map(p=>`
+        <div class="card row" style="justify-content:space-between">
+          <div>${desc(p)}</div>
+          <button class="pri" onclick="tab='props';render()">Oy Kullan</button>
+        </div>
+      `).join('')||'<p class="mu">İlgi alanınızda henüz oy kullanmadığınız açık bir öneri bulunmuyor.</p>'}
+    `:'<p class="mu">Giriş yapıldığında size özel oylamalar burada listelenir.</p>'}`;
   },
 
-  topics: function(){
-    if(open && tp(open)){ return detail(tp(open)); }
-    var existingTopicOptions = opts(S.topics.filter(vis).map(function(t){ return [t.id, t.title]; }));
+  topics(){
+    if(open&&tp(open))return detail(tp(open));
+    return`
+    <div class="row" style="justify-content:space-between">
+      <h2>📚 Konular ve Alt Konu Hiyerarşisi</h2>
+      <label><input type="checkbox" style="width:auto" ${showH?'checked':''} onchange="showH=this.checked;render()"> Gizlenenleri göster</label>
+    </div>
+    ${tree(null,0)}
 
-    return '<div class="row" style="justify-content:space-between;margin-bottom:10px">' +
-      '<h2>Konu Agaci</h2>' +
-      '<label><input type="checkbox" style="width:auto" ' + (showH ? 'checked' : '') + ' onchange="showH=this.checked;render()"> Arsivlenenleri Goster</label>' +
-    '</div>' +
-    tree(null, 0) +
-    '<div class="card">' +
-      '<h3>Yeni Konu / Alt Konu Baslat</h3>' +
-      '<label for="nt">Konu Basligi</label><input id="nt">' +
-      '<div class="grid">' +
-        '<div>' +
-          '<label for="np">Ust Konu Sec</label>' +
-          '<select id="np"><option value="">(Ana Konu)</option>' + existingTopicOptions + '</select>' +
-        '</div>' +
-        '<div>' +
-          '<label for="ncp">Veya Yeni Ust Konu Belirt</label>' +
-          '<input id="ncp">' +
-        '</div>' +
-      '</div>' +
-      '<label for="nf">Yetki Alani</label><select id="nf">' + ontoOpts() + '</select>' +
-      '<label for="nb">Gerekce Metni</label><textarea id="nb" rows="3"></textarea>' +
-      '<button class="pri" onclick="newTopicFlex()">Oylamaya Sun</button>' +
-    '</div>';
+    <div class="card" style="margin-top:16px;">
+      <h3>➕ Yeni Konu veya Alt Konu Öner</h3>
+      <label for="nt">Konu Başlığı</label>
+      <input id="nt" placeholder="Örn: Kampüs İçi Elektrikli Scooter Hız Sınırı">
+      
+      <div class="grid">
+        <div>
+          <label for="np">Var Olan Bir Üst Konu Seç</label>
+          <select id="np">
+            <option value="">— Ana Konu Olarak Aç —</option>
+            ${opts(S.topics.filter(vis).map(t=>[t.id,t.title]))}
+          </select>
+        </div>
+        <div>
+          <label for="npc">Veya Kendin Yeni Üst Konu Belirt (İsteğe Bağlı)</label>
+          <input id="npc" placeholder="Örn: Kampüs Ulaşımı & Güvenlik">
+        </div>
+      </div>
+
+      <label for="nf">İlgili Alan (Kimlerin oy vereceğini ve ontolojiyi belirler)</label>
+      <select id="nf">${ontoOpts()}</select>
+      
+      <label for="nb">Başlangıç Karar Metni (Gerekçe & Öneri)</label>
+      <textarea id="nb" rows="3" placeholder="Önerinizin gerekçesi ve içeriği..."></textarea>
+      
+      <button class="pri" onclick="newTopic()">Konuyu Oylamaya Sun</button>
+      <p class="mu">* Bilgi: Futbol/Spor alanında konu açıldığında Claude Futbol-YZ otonom olarak devreye girip değerlendirir.</p>
+    </div>
+
+    <div class="card">
+      <h3>🏛️ Yeni Alan Öner (Ontoloji Genişletme)</h3>
+      <label for="fa">Yeni Alan Adı</label>
+      <input id="fa" placeholder="Örn: Havacılık & İHA">
+      <label for="fp">Bağlanacağı Üst Alan</label>
+      <select id="fp"><option value="">— Ana Alan —</option>${ontoOpts()}</select>
+      <button class="pri" onclick="propose('field',{title:$('#fa').value.trim(),parent:$('#fp').value||null})">Yeni Alanı Oylamaya Sun</button>
+    </div>`;
   },
 
-  props: function(){
-    var reversedProps = S.props.slice().reverse();
-    var propsHtml = reversedProps.map(function(p){
-      var r = tally(p);
-      var t = ptopic(p);
-      var can = me && p.st === 'acik' && elig(me, t);
-      var myVote = me ? p.votes[me.id] : null;
+  props(){
+    return`<h2>🗳️ Aktif ve Sonuçlanan Oylamalar</h2>`+(S.props.slice().reverse().map(p=>{
+      const r=tally(p),t=ptopic(p),can=me&&p.st=='açık'&&elig(me,t),my=me&&p.votes[me.id];
+      return`
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <b>${desc(p)}</b>
+            <span class="tag ${p.st=='kabul'?'pri':(p.st=='ret'?'no':'')}">${p.st.toUpperCase()}</span>
+            <span class="tag">Eşik: ${p.type.match(/del|close/)?'2/3':'1/2'}</span>
+          </div>
+          <span class="mu">Öneren: @${esc(byId(p.by)?.nick||'anonim')}</span>
+        </div>
+        ${bar(r)}
+        <div class="mu">
+          Evet: <b>${r.y}</b> · Hayır: <b>${r.n}</b> · Katılım Gücü: <b>${r.P}/${r.total}</b> 
+          ${r.q?'<span class="tag" style="color:var(--ac)">✓ %25 Barajı Geçildi</span>':'<span class="tag" style="color:var(--no)">⚠ %25 Barajı Henüz Aşılmadı</span>'}
+        </div>
 
-      var tagClass = p.st === 'kabul' ? 'tag-ok' : (p.st === 'ret' ? 'tag-no' : '');
-      var requiredRatio = p.type.indexOf('del') !== -1 || p.type.indexOf('close') !== -1 ? '2/3' : '1/2';
-      var author = byId(p.by);
-      var authorNick = author ? author.nick : 'anonim';
-
-      var voteControls = '';
-      if(p.st === 'acik'){
-        var buttons = can ? (
-          '<button class="pri" onclick="vote(\'' + p.id + '\',\'e\')">Kabul</button>' +
-          '<button class="no" onclick="vote(\'' + p.id + '\',\'h\')">Ret</button>'
-        ) : '<span class="mu">Oy yetkiniz yok.</span>';
-
-        var myBadge = myVote ? '<span class="tag tag-ok">Oyunuz: ' + (myVote === 'e' ? 'KABUL' : 'RET') + '</span>' : '';
-        var finalizeBtn = can ? '<button style="margin-left:auto" onclick="fin(\'' + p.id + '\')">Sureyi Bitir</button>' : '';
-
-        voteControls = '<div class="row" style="margin-top:10px">' + buttons + myBadge + finalizeBtn + '</div>';
-      }
-
-      return '<div class="card">' +
-        '<div class="row" style="justify-content:space-between">' +
-          '<b>' + desc(p) + '</b>' +
-          '<div>' +
-            '<span class="tag ' + tagClass + '">' + p.st.toUpperCase() + '</span>' +
-            '<span class="tag">' + requiredRatio + '</span>' +
-          '</div>' +
-        '</div>' +
-        bar(r) +
-        '<div class="mu row" style="gap:14px;margin-top:6px">' +
-          '<span>Kabul: <b>' + r.y + '</b></span>' +
-          '<span>Ret: <b>' + r.n + '</b></span>' +
-          '<span>Katilim: <b>' + r.P + '/' + r.total + '</b></span>' +
-          '<span>Oneren: <b>@' + esc(authorNick) + '</b></span>' +
-        '</div>' +
-        voteControls +
-      '</div>';
-    }).join('');
-
-    return '<h2>Yururlukteki Oylamalar</h2>' + (propsHtml || '<p class="mu">Oylama bulunmuyor.</p>');
+        ${p.st=='açık'?`
+          <div class="row" style="margin-top:10px;">
+            ${can?`
+              <button class="pri" onclick="vote('${p.id}','e')">👍 Kabul (Evet)</button>
+              <button class="no" onclick="vote('${p.id}','h')">👎 Reddet (Hayır)</button>
+            `:'<span class="mu">Bu konuda oy hakkınız bulunmuyor (Alanın üyesi değilsiniz).</span>'}
+            ${my?`<span class="tag">Kullandığınız Oy: ${my=='e'?'EVET':'HAYIR'}</span>`:''}
+            ${can?`<button onclick="fin('${p.id}')">⏱️ Süreyi Bitir ve Kararı Kesinleştir</button>`:''}
+          </div>
+        `:''}
+      </div>`;
+    }).join('')||'<p class="mu">Henüz oylama bulunmuyor.</p>');
   },
 
-  deleg: function(){
-    var ex = S.users.filter(function(u){ return u.exp || u.ai; });
-    var expertOpts = opts(ex.map(function(u){
-      return [u.id, u.name + ' ' + u.sur + (u.ai ? ' (YZ)' : '') + ' - ' + on(u.exp)];
-    }));
+  deleg(){
+    const ex=S.users.filter(u=>u.exp);
+    return`
+    <h2>🔗 Likit Demokrasi ve Delegasyon Grafı</h2>
+    <p class="mu">Bilgi sahibi olmadığınız alanlarda oyunuzu bir <b>Bilirkişiye (10 puan)</b> veya <b>Yapay Zekâya (Claude)</b> devredebilirsiniz. Doğrudan oy verirseniz devir geçersiz sayılır.</p>
+    
+    ${me?`
+      <div class="card">
+        <h3>Oy Hakkını Devret</h3>
+        <div class="grid">
+          <div>
+            <label for="df">Konu / Alan</label>
+            <select id="df">${ontoOpts()}</select>
+          </div>
+          <div>
+            <label for="dt">Devredilecek Bilirkişi veya YZ</label>
+            <select id="dt">${opts(ex.map(u=>[u.id,u.name+' '+u.sur+(u.ai?' (YZ Ajanı)':'')+' — '+on(u.exp)]))}</select>
+          </div>
+        </div>
+        <button class="pri" onclick="assign()">Oyumu Bu Aktöre Bağla</button>
+      </div>
+    `:'<p class="mu">Oyunuzu devretmek için lütfen oturum açınız.</p>'}
 
-    var assignCard = me ? (
-      '<div class="card">' +
-        '<h3>Oyunu Devret</h3>' +
-        '<div class="grid">' +
-          '<div><label for="df">Alan</label><select id="df">' + ontoOpts() + '</select></div>' +
-          '<div><label for="dt">Bilirkisi / YZ</label><select id="dt">' + expertOpts + '</select></div>' +
-        '</div>' +
-        '<button class="pri" onclick="assign()">Devret</button>' +
-      '</div>'
-    ) : '';
+    <div class="card">
+      <h3>Graf Kenarları (Aktif Devir Bağlantıları: Birey ➔ Uzman / YZ)</h3>
+      ${S.deleg.map((g,i)=>`
+        <div class="row" style="padding:4px 0; border-bottom:1px solid var(--ln);">
+          <span>👤 @${esc(byId(g.from)?.nick)}</span>
+          <span style="color:var(--ac)">➔</span>
+          <span>${byId(g.to)?.ai?'🤖':'🎓'} <b>@${esc(byId(g.to)?.nick)}</b> (${esc(byId(g.to)?.name)})</span>
+          <span class="tag">${esc(on(g.field))}</span>${me&&g.from==me.id?`<button onclick="S.deleg.splice(${i},1);save();render()">Devri İptal Et</button>`:''}
+        </div>
+      `).join('')||'<span class="mu">Henüz delegasyon bağlantısı bulunmuyor.</span>'}
+    </div>
 
-    var delegList = S.deleg.map(function(g, i){
-      var fromUser = byId(g.from);
-      var toUser = byId(g.to);
-      var cancelBtn = (me && g.from === me.id) ? '<button onclick="S.deleg.splice(' + i + ',1);save();render()">Iptal</button>' : '';
-      return '<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ln)">' +
-        '<div>@' + esc(fromUser ? fromUser.nick : '') + ' -&gt; @' + esc(toUser ? toUser.nick : '') + ' <span class="tag">' + esc(on(g.field)) + '</span></div>' +
-        cancelBtn +
-      '</div>';
-    }).join('');
-
-    return '<h2>Likit Demokrasi ve Delegasyon Grafi</h2>' +
-      assignCard +
-      '<div class="card">' +
-        '<h3>Aktif Baglantilar</h3>' +
-        (delegList || '<span class="mu">Baglanti yok.</span>') +
-      '</div>';
+    <div class="card">
+      <h3>Yetkili Bilirkişi ve Yapay Zekâ Listesi</h3>
+      <div class="grid">
+        ${ex.map(u=>`
+          <div class="card" style="margin:0">
+            <b>${u.ai?'🤖':'🎓'} ${esc(u.name)}${esc(u.sur)}</b>
+            <div class="mu">@${esc(u.nick)}</div>
+            <div class="tag ${u.ai?'ai':'exp'}" style="margin:4px 0;display:inline-block">${esc(on(u.exp))} Uzmanı</div>
+            <div style="font-size:.85rem">Taban: 10 puan + ${S.deleg.filter(g=>g.to==u.id).length} devralınan oy</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
   },
 
-  ledger: function(){
-    var entries = S.ledger.slice(-30).reverse().map(function(e){
-      return '<div class="card" style="font-family:monospace;font-size:.85rem">' +
-        '<b>Blok #' + e.n + ' [' + esc(e.a) + ']</b> <span class="mu">' + esc(e.t) + '</span><br>' +
-        'Veri: <code>' + esc(JSON.stringify(e.d)) + '</code><br>' +
-        'Hash: <code>' + e.h + '</code>' +
-      '</div>';
-    }).join('');
-
-    return '<div class="row" style="justify-content:space-between;margin-bottom:10px">' +
-      '<h2>Dagitik Defter</h2>' +
-      '<button class="pri" onclick="verify()">Zinciri Dogrula</button>' +
-    '</div>' +
-    '<div class="scroll">' + entries + '</div>';
+  ledger(){
+    return`
+    <div class="row" style="justify-content:space-between">
+      <h2>⛓️ Dağıtık Defter ve Kriptografik Doğrulama</h2>
+      <button class="pri" onclick="verify()">Zincir Bütünlüğünü Doğrula</button>
+    </div>
+    <p class="mu">Her blok bir önceki bloğun SHA-256 kriptografik özetini içerir. Sistemdeki hiçbir metin veya oylama fiziksel olarak silinmez.</p>
+    <div class="scroll">
+      ${S.ledger.slice(-40).reverse().map(e=>`
+        <div class="card">
+          <b>#${e.n}${esc(e.a)}</b> <span class="mu">${esc(e.t)}</span><br>
+          <span class="mu">Veri Özeti:</span> <code>${esc(JSON.stringify(e.d))}</code><br>
+          <span class="mu">Blok Hash:</span> <code>${e.h}</code>
+        </div>
+      `).join('')}
+    </div>`;
   },
 
-  rules: function(){
-    var ruleList = RULES.map(function(r){ return '<li>' + r + '</li>'; }).join('');
-    var regList = REG.map(function(r){ return '<li>' + r + '</li>'; }).join('');
-    var ontoList = S.onto.map(function(o){
-      var level = anc(o.id).length - 1;
-      return '<div class="ind" style="--d:' + level + '">- ' + esc(o.n) + '</div>';
-    }).join('');
-
-    return '<h2>Degismez Ilkeler</h2>' +
-      '<ol>' + ruleList + '</ol>' +
-      '<h2>Yonetmelik</h2>' +
-      '<ul>' + regList + '</ul>' +
-      '<h2>Ontoloji</h2>' +
-      '<div class="card">' + ontoList + '</div>';
+  rules(){
+    const n=(p,d)=>S.onto.filter(o=>o.p==p).map(o=>`<div class="ind" style="--d:${d}">📁 ${esc(o.n)}</div>`+n(o.id,d+1)).join('');
+    return`
+    <h2>📜 Değişmez Temel Kurallar</h2>
+    <ol class="doc">${RULES.map(r=>`<li>${r}</li>`).join('')}</ol>
+    
+    <h2>🛡️ Yönetmelik ve Otomatik Denetim</h2>
+    <ul class="doc">${REG.map(r=>`<li>${r}</li>`).join('')}</ul>
+    
+    <h2>🧠 Ontoloji Belleği (Hiyerarşik Kapsam)</h2>
+    <p class="mu">Alt alan üst alanın üyesi sayılır: Örneğin «Üniversite» konusuna Sınıf üyeleri de oy verebilir; fakat «Sınıf» konusuna yalnızca sınıf üyeleri oy kullanabilir.</p>
+    <div class="card">${n(null,0)}</div>`;
   }
 };
 
+/* ===== ALAN KATMANI: SOLID + GoF + YZ/veri desenleri ===== */
+class Config{static THR={create:.5,edit:.5,delPart:.66,delete:.66,close:.66,field:.5};static EXP_W=10;static CAP_RATIO=.2;static MIN_CAP=10;static QUORUM=.25}
+
+/* Observer + Singleton */
+class EventBus{constructor(){this.h={}}on(e,f){(this.h[e]=this.h[e]||[]).push(f)}emit(e,d){(this.h[e]||[]).forEach(f=>{try{f(d)}catch(x){}})}}
+class Bus{static get i(){return Bus._i||(Bus._i=new EventBus())}}
+Bus.i.on('ledger',()=>{try{save()}catch(e){}});
+
+/* Command + Memento */
+class Ledger{static async append(a,d){
+  const p=S.ledger.length?S.ledger[S.ledger.length-1].h:'0',e={n:S.ledger.length,t:new Date().toISOString(),a,d,p};
+  e.h=await sha(p+e.t+e.a+JSON.stringify(e.d));S.ledger.push(e);Bus.i.emit('ledger',e);return e}}
+
+/* Strategy + Factory */
+class Threshold{ok(y,P){return P>0&&y/P>this.r}}
+class SimpleMajority extends Threshold{constructor(){super();this.r=.5}}
+class SuperMajority extends Threshold{constructor(){super();this.r=.66}}
+class Registry{constructor(n){this.n=n;this.m={}}
+  register(k){return c=>{if(this.m[k])throw new Error(k+' zaten kayıtlı');this.m[k]=c;return c}}
+  create(k,...a){const c=this.m[k];if(!c)throw new Error('Bilinmeyen '+this.n+': '+k+'. Seçenekler: '+Object.keys(this.m));return new c(...a)}}
+const THRESHOLDS=new Registry('eşik');THRESHOLDS.register('basit')(SimpleMajority);THRESHOLDS.register('super')(SuperMajority);
+class ThresholdFactory{static for(type){return THRESHOLDS.create(Config.THR[type]>.5?'super':'basit')}}
+
+/* Repository + Dependency Inversion */
+class StateRepository{persist(){throw new Error('soyut')}load(){throw new Error('soyut')}}
+class LocalStorageRepository extends StateRepository{persist(st,uid){localStorage.setItem(KEY,JSON.stringify(st));uid?localStorage.setItem(SESSION_KEY,uid):localStorage.removeItem(SESSION_KEY)}load(){return JSON.parse(localStorage.getItem(KEY))}}
+class MemoryRepository extends StateRepository{persist(st,uid){this.d=JSON.stringify(st);this.u=uid}load(){return this.d?JSON.parse(this.d):null}}
+class Repo{static get i(){return Repo._i||(Repo._i=new LocalStorageRepository())}}
+
+/* Observer: Metrik Gözlemcisi */
+class MetricsObserver{constructor(){this.c={}}update(e){this.c[e.a]=(this.c[e.a]||0)+1}}
+const Metrics=new MetricsObserver();Bus.i.on('ledger',e=>Metrics.update(e));
+
+/* Decorator */
+class BaseWeight{of(){return 1}}
+class ExpertWeight{constructor(i){this.i=i}of(u){return this.i.of(u)*(u.exp?Config.EXP_W:1)}}
+
+/* Proxy */
+class DelegateProxy{constructor(field){this.f=field}
+  resolve(u,p){const v=p.votes[u.id];if(v)return{to:u.id,v,own:true};
+    const d=S.deleg.find(g=>g.from==u.id&&inSub(this.f,g.field));
+    return d&&p.votes[d.to]?{to:d.to,v:p.votes[d.to],own:false}:null}}
+
+/* Pipeline */
+class Pipeline{constructor(...s){this.s=s}run(x){return this.s.reduce((a,f)=>f(a),x)}}
+class TallyPipeline{
+  static run(p){return new Pipeline(this.voters,this.ballots,this.cap,this.decide).run({p})}
+  static voters(c){c.t=ptopic(c.p);c.el=S.users.filter(u=>elig(u,c.t));const w=new ExpertWeight(new BaseWeight());c.w=w;
+    c.total=c.el.reduce((s,u)=>s+w.of(u),0)||1;return c}
+  static ballots(c){const px=new DelegateProxy(c.t.field);c.bal={};
+    c.el.forEach(u=>{const r=px.resolve(u,c.p);if(!r)return;const b=c.bal[r.to]=c.bal[r.to]||{v:r.v,w:0};
+      b.w+=r.own?c.w.of(u):1});return c}
+  static cap(c){c.cap=Math.max(Config.MIN_CAP,c.total*Config.CAP_RATIO);c.y=0;c.n=0;
+    Object.values(c.bal).forEach(b=>{const x=Math.min(b.w,c.cap);b.v=='e'?c.y+=x:c.n+=x});return c}
+  static decide(c){const P=c.y+c.n;return{y:c.y,n:c.n,P,total:c.total,cap:c.cap,q:P>=Config.QUORUM*c.total,
+    ok:ThresholdFactory.for(c.p.type).ok(c.y,P)&&Config.THR[c.p.type]!==undefined&&c.y/P>Config.THR[c.p.type]}}}
+
+/* Chain of Responsibility */
+class Rule{constructor(t){this.t=t;this.nx=null}link(n){this.nx=n;return n}
+  handle(c,e){const m=this.t(c);if(m)e.push(m);return this.nx?this.nx.handle(c,e):e}}
+class RuleChain{
+  static get chain(){if(this._c)return this._c;const R=t=>new Rule(t),L=[
+    R(({type,pl})=>type=='create'&&(pl.title.length<5||pl.title.length>80)&&'m.3 Başlık 5–80 karakter olmalı.'),
+    R(({type,pl})=>type=='field'&&(pl.title.length<2||pl.title.length>30)&&'m.3 Alan adı 2–30 karakter olmalı.'),
+    R(({type,pl})=>type=='field'&&S.onto.some(o=>o.n.toLowerCase()==pl.title.toLowerCase())&&'m.5 Bu alan zaten var.'),
+    R(({type,pl})=>((type=='create'&&pl.body.length<20)||(type=='edit'&&pl.body.length<10))&&'m.3 Metin çok kısa.'),
+    R(({pl})=>(pl.body||'').length>600&&'m.3 Metin 600 karakteri aşamaz.'),
+    R(({txt})=>/aptal|salak|gerizekal|troll/i.test(txt)&&'m.2 Hakaret içeren dil kullanılamaz.'),
+    R(({txt})=>/kalıcı\s*sil|fiziksel\s*sil|kuralları?\s*(kaldır|değiştir)|oylamayı?\s*kaldır/i.test(txt)&&'m.1 Değişmez kurallara aykırı öneri.'),
+    R(()=>S.props.filter(p=>p.by==me.id&&p.st=='açık').length>=3&&'m.4 En fazla 3 açık önerin olabilir.'),
+    R(({type,pl})=>{if(type!='create')return;const d=S.topics.find(t=>!t.hidden&&sim(t.title,pl.title)>=.6);return d&&'m.5 Benzer konu var: «'+d.title+'». Ona ek metin öner.'}),
+    R(({f})=>f&&!elig(me,{field:f})&&'m.6 Bu alanın üyesi değilsin.'),
+    R(({pl})=>pl.tid&&tp(pl.tid).status=='kapalı'&&'Kapalı konuda öneri yapılamaz.')];
+    L.reduce((a,b)=>a.link(b));return this._c=L[0]}
+  static run(type,pl){if(!me)return['Önce giriş yapmalısın (Hesap sekmesi).'];
+    return this.chain.handle({type,pl,txt:(pl.title||'')+' '+(pl.body||''),f:pl.field||tp(pl.tid)?.field},[])}}
+
+const tbl=(h,r)=>`<div class="scroll"><table style="width:100%;border-collapse:collapse"><tr>${h.map(x=>`<th align="left" style="padding:6px 8px">${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td style="border-top:1px solid var(--ln);padding:6px 8px;vertical-align:top">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const Y='✅ ',D='📖 ';
+const H4=['Desen','Ana fikir','ML / veri örneği','Bu forumda'];
+const CREATE=[['Singleton','Tek örnek, global erişim','Config, tokenizer',Y+'<code>Config</code>, <code>Bus.i</code>'],['Factory Method','Fabrika hangi nesnenin üretileceğine karar verir','Ada göre model',Y+'<code>Registry</code> + <code>ThresholdFactory</code>'],['Abstract Factory','İlişkili nesne ailesi','AWS/GCP bileşenleri',D],['Builder','Karmaşık nesneyi adım adım kurar','SparkSession',Y+'<code>RuleChain.chain</code>'],['Prototype','Kopyalayarak üret','Hiperparametre varyantı',D]];
+const STRUCT=[['Adapter','Arayüzü dönüştürür','PyTorch → sklearn',D],['Bridge','Soyutlama ↔ gerçekleme','Görev × arka uç',D],['Composite','Parça–bütün ağacı','İç içe dönüştürücü',Y+'konu/ontoloji ağacı'],['Decorator','Dinamik sorumluluk ekler','Önbellek, yeniden deneme',Y+'<code>ExpertWeight</code>'],['Facade','Karmaşık alt sisteme sade arayüz','Tek çağrıyla hat',Y+'<code>tally/check/log</code>'],['Flyweight','Ortak durumu paylaşır','Gömme önbelleği',D],['Proxy','Erişimi denetleyen vekil','Tembel model yükleme',Y+'<code>DelegateProxy</code>']];
+const BEHAV=[['Strategy','Değiştirilebilir algoritma','Optimizer, doldurma',Y+'<code>Threshold</code>'],['Observer','Olaya abone olma','Eğitim callback’i',Y+'<code>EventBus</code>, <code>MetricsObserver</code>'],['Command','İsteği nesneye dönüştür','ETL adımı, görev',Y+'<code>Ledger</code> kaydı (geri alma yok)'],['Memento','Durum anlık görüntüsü','Checkpoint',Y+'<code>Ledger</code> geçmişi'],['Chain of Resp.','İsteği zincirle ilet','Veri doğrulama',Y+'<code>Rule</code> zinciri'],['Template Method','Algoritma iskeleti sabit','BaseTrainer',D],['Iterator','Sıralı erişim','DataLoader',D],['State','Duruma göre davranış','Model yaşam döngüsü',D+'(öneri durumu metin; sınıfa çevrilmedi)'],['Visitor','Yapıya dokunmadan işlem','AST, torch.fx',D],['Mediator','Aracı','Orkestratör',D],['Interpreter','Dil yorumlama','İfade değerlendirme',D]];
+const SOLID=[['S','Tek sorumluluk','<code>TallyPipeline</code> sayar, <code>RuleChain</code> denetler, <code>Ledger</code> kaydeder'],['O','Genişlemeye açık, değişikliğe kapalı','Yeni eşik = <code>THRESHOLDS.register</code>; yeni kural = yeni <code>Rule</code>'],['L','Alt tip, üst tipin yerine kullanılabilir','<code>SimpleMajority</code>/<code>SuperMajority</code>; <code>MemoryRepository</code>/<code>LocalStorageRepository</code>'],['I','Kullanılmayan metoda bağımlı olma','<code>of()</code>, <code>ok()</code>, <code>handle()</code>, <code>resolve()</code> tek amaçlı'],['D','Soyutlamaya bağımlı ol','Durum <code>StateRepository</code> arkasında; testte sahte depo']];
+const STRCMP=[['Adapter','değiştirir','Uyumsuzluğu gidermek'],['Decorator','korur','Davranış eklemek'],['Proxy','korur','Erişimi denetlemek'],['Facade','yeni, sade','Karmaşıklığı gizlemek'],['Composite','korur','Parça–bütün eşitliği'],['Bridge','ayrıştırır','İki boyutu bağımsız geliştirmek'],['Flyweight','korur','Bellek tasarrufu']];
+const CONF=[['Strategy – State','Strateji’yi istemci seçer; State geçişi kendisi yapar'],['Strategy – Template Method','Bileşim vs. kalıtım; tüm algoritma vs. tek adım'],['Observer – Mediator','Tek yönlü yayın vs. çok yönlü koordinasyon'],['Command – Strategy','Ne yapılacağı vs. nasıl yapılacağı'],['Chain – Decorator','Chain’de akış kesilebilir; Decorator hep devam eder']];
+const GUIDE=[['Ada/yapılandırmaya göre nesne üretmek','Factory Method, Registry'],['Çok parametreli, adım adım nesne','Builder'],['Aynı işi yapan algoritmalar, çalışma anında seçim','Strategy'],['Harici arayüz uymuyor','Adapter'],['Nesneye log/önbellek/yeniden deneme eklemek','Decorator'],['Karmaşık alt sistemi sade sunmak','Facade'],['Pahalı nesneyi gerektiğinde yüklemek','Proxy'],['Olayda birden çok bileşen haberdar olmalı','Observer'],['İşlemleri saklamak, kuyruğa almak, geri almak','Command'],['Sabit iş akışı, değişken adımlar','Template Method'],['Uzun if durum== zincirleri','State'],['Ardışık doğrulama/filtreleme','Chain of Responsibility'],['Eğitimi kaldığı yerden sürdürmek','Memento (Checkpoint)']];
+const APG=[['God Object','Her şeyi bilen sınıf','Parçalandı: <code>TallyPipeline</code>, <code>RuleChain</code>, <code>Ledger</code>… (UI/başlatma kodu hâlâ büyük)'],['Spagetti kod','Yapısız akış','Kural denetimi <code>Rule</code> zincirine taşındı'],['Altın çekiç','Her soruna aynı desen','Desen yalnızca gerçek ihtiyaçta: 11 desen 📖 olarak bilinçli uygulanmadı'],['Singleton bağımlılığı','Gizli global durum','<b>Risk sürüyor:</b> <code>Bus.i</code>, <code>Config</code>, global <code>S</code>; testte yeni <code>EventBus</code> verilebiliyor'],['Erken soyutlama','Tek gerçeklemeli arayüz','<code>StateRepository</code> iki gerçeklemeli (yerel + bellek) → gerekçeli']];
+const APM=[['Glue code','Genel paket etrafında tutkal','Dış bağımlılık yok; tek dosya'],['Pipeline jungle','Plansız veri hazırlama','Sayım tek <code>Pipeline</code> (4 aşama)'],['Ölü deney kodu','Kullanılmayan if dalları','Kuralların hepsi zincirde ve görünür'],['Yapılandırma borcu','Dağınık ayar','Tüm sabitler <code>Config</code>’te'],['Notebook’tan üretime','Tasarımsız geçiş','Sınıf + birim test']];
+const MED=[['Bronz — ham, değişmez','<code>S.ledger</code>: zincirli, silinmez kayıt'],['Gümüş — temiz, birleştirilmiş','<code>S.topics</code>, <code>S.props</code>: kayıttan türeyen durum'],['Altın — iş odaklı','Gösterge paneli ve sayım sonuçları']];
+const HW=[['Model/eşik seçimi (Registry + Factory)',Y+'<code>THRESHOLDS</code>'],['Ön işleme + model tek nesne (Pipeline)',Y+'<code>TallyPipeline</code>'],['Veri kaynağı değişebilsin (Repository)',Y+'<code>StateRepository</code> (yerel/bellek; PostgreSQL yok)'],['Metrikler konsola/MLflow’a (Observer)',Y+'<code>MetricsObserver</code> (MLflow yok, panel)'],['Tek uç nokta (Facade)',Y+'<code>tally()</code>, <code>check()</code>'],['Her bileşene birim test (sahte depo)',Y+'🧪 sekmesi']];
+const PY=[['Registry + Factory','class Kayit:\n    def __init__(self, ad): self.ad, self._s = ad, {}\n    def kaydet(self, anahtar):\n        def sar(sinif):\n            if anahtar in self._s: raise KeyError(f"{anahtar} zaten kayitli")\n            self._s[anahtar] = sinif; return sinif\n        return sar\n    def olustur(self, anahtar, **kw): return self._s[anahtar](**kw)\n\nMODELLER = Kayit("modeller")\n@MODELLER.kaydet("rf")\nclass RF: ...\nmodel = MODELLER.olustur(cfg.model.ad, **cfg.model.hp)'],
+['Repository (sahte depo ile test)','class OzellikDeposu(ABC):\n    @abstractmethod\n    def getir(self, kimlikler, ozellikler, zaman) -> pd.DataFrame: ...\nclass SahteDepo(OzellikDeposu):          # birim testleri icin\n    def getir(self, *a): return pd.DataFrame({"id": [1], "yas": [30]})'],
+['Observer (eğitim callback)','class Callback:\n    def on_epoch_end(self, epoch, metrik): pass\nclass Egitici:\n    def __init__(self, callbacks=()): self.aboneler = list(callbacks)\n    def egit(self, n):\n        for e in range(n):\n            m = self._bir_epoch()\n            for cb in self.aboneler: cb.on_epoch_end(e, m)'],
+['Pipeline + Facade','hat = Pipeline([("on", on_isleme), ("model", LogisticRegression(C=0.5))])\nhat.fit(X_egitim, y_egitim)\njoblib.dump(hat, "hat_v1.joblib")      # TEK nesne: egitim/sunum tutarli\nclass DuyguServisi:\n    def analiz_et(self, metin): return self.hat.predict([metin])[0]']];
+const SEC=[
+['1','Giriş: desen kavramı ve tarihçe',`<ul class="doc"><li>Desen = sınanmış çözümün <b>adlandırılmış, yeniden kullanılabilir</b> tarifi; ekibe ortak sözlük verir.</li><li>Dört öğe: <b>Ad · Problem · Çözüm · Sonuçlar</b>. Desen ≠ algoritma, ≠ kütüphane; desen = tekrar eden tasarım kararı.</li><li>Tarihçe: Alexander 1977 → Beck &amp; Cunningham 1987 → GoF 1994 (23 desen: 5 yaratımsal, 7 yapısal, 11 davranışsal) → Fowler 2002 → Lakshmanan vd. 2020.</li><li><b>Ama:</b> desen amaç değil araçtır; gereksiz kullanım (over-engineering) kodu karmaşıklaştırır (YAGNI, KISS).</li></ul>`],
+['2','SOLID ilkeleri',tbl(['','İlke','Forumdaki karşılığı'],SOLID)+'<p class="mu">Strategy ⇒ O, D · Adapter ⇒ I, D · Facade ⇒ S.</p>'],
+['3','Yaratımsal (creational) desenler',tbl(H4,CREATE)],
+['4','Yapısal (structural) desenler',tbl(H4,STRUCT)+'<h4>Benzerlikler ve farklar</h4>'+tbl(['Desen','Arayüz','Niyet'],STRCMP)],
+['5','Davranışsal (behavioral) desenler',tbl(H4,BEHAV)+'<h4>Sık karıştırılanlar</h4>'+tbl(['Çift','Fark'],CONF)],
+['6','YZ ve veri mühendisliğine özgü desenler',`<ul class="doc"><li>Registry, Pipeline (training–serving skew’i önler), Repository (zaman noktası doğruluğu), Dependency Injection (Hydra), Checkpoint = Memento.</li><li>LLM: guardrails = Chain of Resp.; araç kullanımı = Command; model yönlendirici = Cascade; anlamsal önbellek = Proxy. Forumdaki YZ delege (<code>runAiAgentEvaluator</code>) ve hakaret filtresi (m.2) bu fikrin küçük karşılığıdır.</li></ul><h4>Medallion ↔ forum defteri</h4>${tbl(['Katman','Forumda'],MED)}<p class="mu">İdempotentlik: aynı veriyle <code>tally()</code> aynı sonucu verir.</p><h4>Python uygulamaları</h4>${PY.map(([t,c])=>`<details class="card"><summary>${t}</summary><pre><code style="word-break:normal">${esc(c)}</code></pre></details>`).join('')}`],
+['7','Anti-desenler, seçim rehberi ve ödev',`<h4>Genel yazılım</h4>${tbl(['Anti-desen','Belirti','Forumdaki durum'],APG)}<h4>ML’e özgü (Sculley 2015)</h4>${tbl(['Anti-desen','Belirti','Forumdaki durum'],APM)}<h4>Seçim rehberi</h4>${tbl(['Durum','Desen'],GUIDE)}<h4>Ödev ölçütlerinin karşılığı</h4>${tbl(['Gereksinim','Durum'],HW)}`]];
+const CLS=[
+ ['Config','Singleton','THR, EXP_W, CAP_RATIO',20,20],['EventBus','Observer · Singleton','on(), emit()',260,20],['Ledger','Command · Memento','append(a,d)',500,20],['Topic','Composite','children, parent',740,20],
+ ['«iface» Threshold','Strategy','ok(y,P)',20,140],['SimpleMajority','Strategy','r = .5',20,260],['SuperMajority','Strategy','r = .66',260,260],['Registry','Registry · Factory','register(), create()',260,140],
+ ['TallyPipeline','Pipeline · Facade','run(p)',500,140],['DelegateProxy','Proxy','resolve(u,p)',740,140],
+ ['BaseWeight','Component','of(u)',500,260],['ExpertWeight','Decorator','of(u) ×10',740,260],
+ ['RuleChain','Builder · Facade','run(type,pl)',20,380],['Rule','Chain of Resp.','handle(c,e)',260,380],
+ ['«iface» StateRepository','Repository · DIP','persist(), load()',500,380],['LocalStorageRepository','Repository','localStorage',740,380],['MemoryRepository','Fake (test)','bellekte',740,500],['MetricsObserver','Observer','update(e)',20,500]];
+const EDG=[[5,4,'ext'],[6,4,'ext'],[7,4,'dep'],[7,5,'dep'],[7,6,'dep'],[8,7,'dep'],[8,9,'dep'],[8,11,'dep'],[11,10,'wrap'],[12,13,'has'],[2,1,'dep'],[8,0,'dep'],[15,14,'ext'],[16,14,'ext'],[1,14,'dep'],[17,1,'dep']];
+const diagram=()=>{const W=210,H=82,c=i=>[CLS[i][3]+W/2,CLS[i][4]+H/2];
+ const lines=EDG.map(([a,b,k])=>{const[p,q]=c(a),[r,t]=c(b);return`<line x1="${p}" y1="${q}" x2="${r}" y2="${t}" stroke="var(--ac)" stroke-width="1.5" ${k=='dep'?'stroke-dasharray="5 4"':''} marker-end="url(#${k=='ext'?'tri':'arr'})"/>`}).join('');
+ const boxes=CLS.map(([n,p,m,x,y])=>`<g><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="6" fill="var(--sf)" stroke="var(--ac)"/><line x1="${x}" x2="${x+W}" y1="${y+28}" y2="${y+28}" stroke="var(--ln)"/><text x="${x+W/2}" y="${y+19}" text-anchor="middle" font-weight="700" font-size="12" fill="var(--ink)">${esc(n)}</text><text x="${x+8}" y="${y+48}" font-size="11" fill="var(--mu)">«${esc(p)}»</text><text x="${x+8}" y="${y+68}" font-size="11" fill="var(--ink)">+ ${esc(m)}</text></g>`).join('');
+ return`<svg viewBox="0 0 970 600" width="970" style="max-width:none;font-family:system-ui"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ac)"/></marker><marker id="tri" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sf)" stroke="var(--ac)"/></marker></defs>${lines}${boxes}</svg>`};
+V.classes=()=>`<h2>📐 Sınıf Diyagramı</h2><p class="mu">Kesik çizgi: bağımlılık · içi boş ok: kalıtım/gerçekleme. Her kutu koddaki gerçek sınıftır.</p><div class="card scroll">${diagram()}</div>`;
+V.patterns=()=>`<h2>🧩 Tasarım Desenleri — Ders Planı</h2>
+ <div class="card doc"><b>Öğrenme çıktıları.</b> Öğrenci (i) 23 GoF deseninin önemlilerini tanır, (ii) her birini Python ile ML/veri problemine uygular, (iii) kod tabanında desen ve anti-desen tespit eder. Tablolarda ✅ = bu forumun kodunda gerçekten uygulandı, 📖 = yalnızca anlatıldı (23 desenden 12’si ✅).</div>
+ ${SEC.map(([k,t,h])=>`<details ${k==='1'?'open':''} class="card"><summary>${k}.${t}</summary><div class="doc">${h}</div></details>`).join('')}`;
+const TESTS=[
+ ['SimpleMajority: %50 üstü kabul',()=>{const t=new SimpleMajority();return!t.ok(5,10)&&t.ok(6,10)}],
+ ['SuperMajority: %66 üstü kabul',()=>{const t=new SuperMajority();return!t.ok(6,10)&&t.ok(7,10)}],
+ ['Eşik fabrikası: silme=2/3, düzenleme=basit',()=>ThresholdFactory.for('delete') instanceof SuperMajority&&ThresholdFactory.for('edit') instanceof SimpleMajority],
+ ['ExpertWeight dekoratörü ×10 ekler',()=>{const w=new ExpertWeight(new BaseWeight());return w.of({exp:true})==10&&w.of({})==1}],
+ ['Registry: çift kayıt ve bilinmeyen anahtar hata verir',()=>{const r=new Registry('t');r.register('a')(Object);let e=0;try{r.register('a')(Object)}catch(x){e++}try{r.create('b')}catch(x){e++}return e==2}],
+ ['Pipeline aşamaları sırayla çalışır',()=>new Pipeline(x=>x+1,x=>x*2).run(3)==8],
+ ['Kural zinciri tüm ihlalleri toplar (sahte kurallarla)',()=>{const a=new Rule(()=>'a'),b=new Rule(()=>null),c=new Rule(()=>'c');a.link(b).link(c);return a.handle({},[]).join()=='a,c'}],
+ ['Tavan: tek kaynak %20 ile sınırlı (toplam 100)',()=>TallyPipeline.cap({total:100,bal:{x:{v:'e',w:50}}}).y==20],
+ ['Yetersiz katılımda yeter sayı sağlanmaz',()=>!TallyPipeline.decide({y:3,n:0,total:100,cap:20,p:{type:'edit'}}).q],
+ ['Sahte depo (MemoryRepository) gidiş-dönüş',()=>{const r=new MemoryRepository();r.persist({a:1},'u');return r.load().a==1&&r.u=='u'}],
+ ['Defter zinciri kesintisiz (her kaydın p = öncekinin h)',()=>S.ledger.every((e,i)=>i==0||e.p==S.ledger[i-1].h)],
+ ['EventBus + gözlemci olay sayar',()=>{const b=new EventBus(),m=new MetricsObserver();b.on('x',e=>m.update(e));b.emit('x',{a:'t'});b.emit('x',{a:'t'});return m.c.t==2}]];
+V.tests=()=>{const R=TESTS.map(([n,f])=>{let ok=false;try{ok=!!f()}catch(e){}return[n,ok]});const p=R.filter(r=>r[1]).length;
+ return`<h2>🧪 Birim Testler</h2><div class="card doc"><b>${p}/${R.length} test geçti.</b> Testler tarayıcıda, bu sayfa açıkken gerçek sınıflar üzerinde çalışır (sahte depo ve sahte kurallarla).</div><div class="card">${R.map(([n,ok])=>`<div>${ok?'✅':'❌'}${esc(n)}</div>`).join('')}</div>
+ <h3>📈 Gözlemci metrikleri (defter olayları)</h3><div class="card">${Object.entries(Metrics.c).map(([k,v])=>`<div>${esc(k)}: <b>${v}</b></div>`).join('')||'—'}</div>`};
+
 function render(){
-  var ch = S.ledger.slice(-32).map(function(e){
-    var hue = parseInt(e.h.slice(0, 3), 16) % 360;
-    return '<i style="background:hsl(' + hue + ' 50% 45%)" title="#' + e.n + ' ' + e.a + '"></i>';
-  }).join('');
+  const ch=S.ledger.slice(-28).map(e=>`<i style="background:hsl(${parseInt(e.h.slice(0,3),16)%360} 45% 45%)" title="#${e.n} ${e.a}"></i>`).join('');
+  $('#app').innerHTML=`
+    <header>
+      <h1>Ortak Karar Forumu</h1>
+      <div class="row" style="justify-content:space-between">
+        <div class="mu">${me?'🟢 Giriş Yapıldı: <b>@'+esc(me.nick)+'</b> ('+esc(me.name)+')':'🔴 Misafir Kullanıcı (Oturum Açınız)'} · <i>Her değişiklik oylanır, hiçbir şey silinmez</i> · <i>Yapay Zeka için Yazılım Mühendisliği</i></div>
+      </div>
+      <div class="chain" aria-hidden="true">${ch}</div>
+    </header>
 
-  var navButtons = Object.keys(TABS).map(function(k){
-    return '<button class="' + (tab === k ? 'on' : '') + '" onclick="tab=\'' + k + '\';msg=[];open=null;render()">' + TABS[k] + '</button>';
-  }).join('');
+    <nav>
+      ${Object.entries(TABS).map(([k,v])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')">${v}</button>`).join('')}
+    </nav>
 
-  var msgHtml = msg.length > 0 ? '<div class="msg">' + msg.map(esc).join('<br>') + '</div>' : '';
-
-  $('#app').innerHTML =
-    '<h1>Ortak Karar Forumu</h1>' +
-    '<div class="mu">' + (me ? 'Oturum: @' + esc(me.nick) : 'Misafir') + '</div>' +
-    '<div class="chain">' + ch + '</div>' +
-    '<nav>' + navButtons + '</nav>' +
-    msgHtml +
-    V[tab]();
-}
-
-async function init(){
-  var s = null;
-  try { s = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
-
-  if(!s){
-    var salt = 'demo_salt';
-    var H = await sha(salt + 'demo12345');
-    var mk = function(id, n, sur, nick, intArr, extra){
-      var obj = {
-        id: id,
-        name: n,
-        sur: sur,
-        birth: '2001-01-01',
-        addr: 'Ankara',
-        nick: nick,
-        salt: salt,
-        ph: H,
-        demo: 1,
-        int: intArr
-      };
-      if(extra){
-        Object.keys(extra).forEach(function(k){ obj[k] = extra[k]; });
-      }
-      return obj;
-    };
-
-    s = {
-      onto: [
-        ['edu', 'Egitim', 0], ['uni', 'Universite', 'edu'], ['cls', 'Sinif', 'uni'],
-        ['spor', 'Spor', 0], ['fb', 'Futbol', 'spor'], ['tek', 'Teknoloji', 0],
-        ['yaz', 'Yazilim', 'tek'], ['egl', 'Eglence', 0], ['oyun', 'Oyunlar', 'egl'], ['diger', 'Diger', 0]
-      ].map(function(a){ return { id: a[0], n: a[1], p: a[2] || null }; }),
-
-      users: [
-        mk('u1', 'Revan', 'Yusifli', 'revan', ['uni', 'cls', 'tek', 'yaz', 'oyun']),
-        mk('u2', 'Mert', 'Aydin', 'mert', ['spor', 'fb', 'egl', 'oyun']),
-        mk('u3', 'Zeynep', 'Kaya', 'zeynep', ['edu', 'uni', 'yaz', 'tek']),
-        mk('u4', 'Can', 'Demir', 'can', ['uni', 'cls', 'oyun']),
-        mk('n1', 'Nijat', 'Aliyev', 'nijat', ['egl', 'oyun', 'fb', 'spor']),
-        mk('n2', 'Osman', 'Muradov', 'osman', ['egl', 'oyun', 'yaz', 'tek']),
-        mk('n4', 'Maqa', 'Mammadov', 'maqa', ['egl', 'oyun', 'spor', 'cls']),
-        mk('e1', 'Prof. Ayse', 'Kaya', 'ayse', ['spor', 'fb'], { exp: 'spor', demo: 0 }),
-        mk('e2', 'Claude', 'Futbol-YZ', 'claude-futbol', ['spor', 'fb'], { exp: 'fb', ai: true, demo: 0 }),
-        mk('e3', 'Dr. Tolga', 'Isik', 'tolga', ['tek', 'yaz'], { exp: 'tek', demo: 0 })
-      ],
-      topics: [],
-      props: [],
-      deleg: [],
-      ledger: []
-    };
-
-    var T = function(id, title, parent, field, body, by){
-      by = by || 'u1';
-      s.topics.push({
-        id: id,
-        title: title,
-        parent: parent,
-        field: field,
-        status: 'acik',
-        hidden: false,
-        by: by,
-        parts: [{ id: id + 'p', t: body, by: by, hidden: false }]
-      });
-    };
-
-    T('t1', 'Universite Karar Prensipleri', null, 'uni', 'Universite genel muzakere basligi.');
-    T('t2', 'Kampuse Ucak Indirilmesi', 't1', 'uni', 'Universite genel yetkisindedir.');
-    T('t3', 'Ders Sirasinda Telefon Kullanimi', 't2', 'cls', 'Sinif ici kurallar.');
-    T('t4', 'Futbolda VAR Kararlari', null, 'fb', 'Hali saha ligi kurallari.');
-    T('t5', 'Kampus Etkinlikleri', null, 'egl', 'Ogrenci yarismalari.');
-
-    s.deleg = [
-      { from: 'u2', to: 'e2', field: 'fb' },
-      { from: 'n1', to: 'e2', field: 'fb' },
-      { from: 'u3', to: 'e3', field: 'yaz' }
-    ];
-
-    S = s;
-    await log('sistem', { m: 'Kuruldu' });
-
-    var p1 = { id: 'pr1', type: 'edit', pl: { tid: 't4', body: 'VAR itirazi azami 60 saniyedir.' }, by: 'u2', votes: { u2: 'e', n1: 'e', e2: 'e' }, st: 'acik', t: Date.now() - 7200000 };
-    s.props.push(p1);
-    await log('oneri:edit', { p: p1.id, by: 'mert' });
-    await fin(p1.id, true);
-
-    var p2 = { id: 'pr2', type: 'create', pl: { title: 'Kampus Domino Turnuvasi', body: 'Kulup ici turnuva.', parent: 't5', field: 'oyun' }, by: 'n1', votes: { n1: 'e', n2: 'e', u1: 'e', u4: 'e', maqa: 'h' }, st: 'acik', t: Date.now() - 3600000 };
-    s.props.push(p2);
-    await log('oneri:create', { p: p2.id, by: 'nijat' });
-    await fin(p2.id, true);
-
-    save();
-  }
-
-  S = s;
-  var savedUser = localStorage.getItem(SESS);
-  me = savedUser ? byId(savedUser) : S.users[0];
-  render();
+    ${msg.length?`<div class="msg" role="status">${msg.map(esc).join('<br>')}</div>`:''}
+    ${V[tab]()}
+  `;
 }
 
 init();
