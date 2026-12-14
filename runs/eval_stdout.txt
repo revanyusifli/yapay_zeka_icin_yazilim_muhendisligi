@@ -1,0 +1,75 @@
+kesif_6x6 {
+ "MazeGPT": {
+  "basari": "100/100",
+  "basari_orani": 1.0,
+  "yol_orani_ort": 1.69,
+  "plan_sayisi": 904,
+  "maske_gereken_harf_orani": 0.0224,
+  "plan_basi_ms": 16.1
+ },
+ "ogretmen_iyimser_BFS": {
+  "basari": "100/100",
+  "basari_orani": 1.0,
+  "yol_orani_ort": 1.53
+ },
+ "sag_el_kurali": {
+  "basari": "84/100",
+  "basari_orani": 0.84,
+  "yol_orani_ort": 4.33
+ },
+ "rastgele": {
+  "basari": "72/100",
+  "basari_orani": 0.72,
+  "yol_orani_ort": 11.35
+ }
+}
+bilinen_harita_6x6 {
+ "MazeGPT": {
+  "basari": "100/100",
+  "basari_orani": 1.0,
+  "yol_orani_ort": 1.47,
+  "plan_sayisi": 868,
+  "maske_gereken_harf_orani": 0.0781,
+  "plan_basi_ms": 16.9
+ },
+ "ogretmen_iyimser_BFS": {
+  "basari": "100/100",
+  "basari_orani": 1.0,
+  "yol_orani_ort": 1.0
+ },
+ "sag_el_kurali": {
+  "basari": "84/100",
+  "basari_orani": 0.84,
+  "yol_orani_ort": 4.33
+ },
+ "rastgele": {
+  "basari": "72/100",
+  "basari_orani": 0.72,
+  "yol_orani_ort": 11.35
+ }
+}
+karisik_boyut_3-6 {
+ "MazeGPT": {
+  "basari": "100/100",
+  "basari_orani": 1.0,
+  "yol_orani_ort": 1.45,
+  "plan_sayisi": 488,
+  "maske_gereken_harf_orani": 0.0195,
+  "plan_basi_ms": 15.1
+ },
+ "ogretmen_iyimser_BFS": {
+  "basari": "100/100",
+  "basari_orani": 1.0,
+  "yol_orani_ort": 1.33
+ },
+ "sag_el_kurali": {
+  "basari": "90/100",
+  "basari_orani": 0.9,
+  "yol_orani_ort": 3.66
+ },
+ "rastgele": {
+  "basari": "74/100",
+  "basari_orani": 0.74,
+  "yol_orani_ort": 8.33
+ }
+}

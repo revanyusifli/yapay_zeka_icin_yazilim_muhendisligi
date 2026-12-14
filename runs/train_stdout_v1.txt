@@ -1,0 +1,9 @@
+eğitim örneği: 219734, doğrulama: 4557
+parametre sayısı: 203,532  cfg={'d': 64, 'n_layer': 4, 'n_head': 4, 'd_ff': 256}
+adım    250 |   1.9 dk | lr 3.00e-03 | kayıp 1.395 | doğruluk 0.305 | val token 0.320 | val ilk hamle 0.249 | val tam plan 0.013
+adım    500 |   3.9 dk | lr 2.99e-03 | kayıp 1.307 | doğruluk 0.379 | val token 0.410 | val ilk hamle 0.340 | val tam plan 0.017
+adım    750 |   5.7 dk | lr 2.97e-03 | kayıp 1.152 | doğruluk 0.487 | val token 0.487 | val ilk hamle 0.420 | val tam plan 0.029
+adım   1000 |   7.6 dk | lr 2.95e-03 | kayıp 1.029 | doğruluk 0.557 | val token 0.562 | val ilk hamle 0.465 | val tam plan 0.138
+adım   1250 |   9.6 dk | lr 2.91e-03 | kayıp 0.927 | doğruluk 0.609 | val token 0.638 | val ilk hamle 0.473 | val tam plan 0.235
+adım   1500 |  11.7 dk | lr 2.87e-03 | kayıp 0.861 | doğruluk 0.645 | val token 0.668 | val ilk hamle 0.480 | val tam plan 0.264
+adım   1750 |  13.8 dk | lr 2.82e-03 | kayıp 0.807 | doğruluk 0.661 | val token 0.674 | val ilk hamle 0.481 | val tam plan 0.284

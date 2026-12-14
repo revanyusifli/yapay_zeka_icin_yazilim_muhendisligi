@@ -1,0 +1,11 @@
+eğitim örneği: 219734, doğrulama: 4557
+parametre sayısı: 213,612  cfg={'d': 64, 'n_layer': 4, 'n_head': 4, 'd_ff': 256}
+adım    250 |   2.0 dk | lr 3.00e-03 | kayıp 1.773 | doğruluk 0.440 | val token 0.496 | val ilk hamle 0.418 | val tam plan 0.040
+adım    500 |   4.4 dk | lr 2.98e-03 | kayıp 1.408 | doğruluk 0.593 | val token 0.631 | val ilk hamle 0.451 | val tam plan 0.192
+adım    750 |   6.4 dk | lr 2.95e-03 | kayıp 1.266 | doğruluk 0.643 | val token 0.618 | val ilk hamle 0.454 | val tam plan 0.179
+adım   1000 |   8.4 dk | lr 2.91e-03 | kayıp 1.178 | doğruluk 0.662 | val token 0.665 | val ilk hamle 0.484 | val tam plan 0.260
+adım   1250 |  10.3 dk | lr 2.87e-03 | kayıp 1.120 | doğruluk 0.680 | val token 0.666 | val ilk hamle 0.491 | val tam plan 0.280
+adım   1500 |  12.4 dk | lr 2.81e-03 | kayıp 1.083 | doğruluk 0.698 | val token 0.716 | val ilk hamle 0.529 | val tam plan 0.348
+adım   1750 |  14.4 dk | lr 2.74e-03 | kayıp 0.946 | doğruluk 0.750 | val token 0.745 | val ilk hamle 0.680 | val tam plan 0.411
+adım   2000 |  16.1 dk | lr 2.68e-03 | kayıp 0.902 | doğruluk 0.767 | val token 0.750 | val ilk hamle 0.654 | val tam plan 0.422
+adım   2250 |  17.8 dk | lr 2.61e-03 | kayıp 0.804 | doğruluk 0.790 | val token 0.777 | val ilk hamle 0.703 | val tam plan 0.481

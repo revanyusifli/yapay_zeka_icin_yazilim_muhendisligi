@@ -1,0 +1,14 @@
+eğitim örneği: 300011, doğrulama: 4557
+parametre sayısı: 213,612  cfg={'d': 64, 'n_layer': 4, 'n_head': 4, 'd_ff': 256, 'plan_pos': 1}
+adım    250 |   2.0 dk | lr 9.89e-04 | kayıp 0.150 | doğruluk 0.975 | val token 0.983 | val ilk hamle 0.953 | val tam plan 0.941
+adım    500 |   4.0 dk | lr 9.43e-04 | kayıp 0.150 | doğruluk 0.974 | val token 0.982 | val ilk hamle 0.954 | val tam plan 0.938
+adım    750 |   6.1 dk | lr 8.62e-04 | kayıp 0.141 | doğruluk 0.977 | val token 0.982 | val ilk hamle 0.957 | val tam plan 0.940
+adım   1000 |   8.0 dk | lr 7.58e-04 | kayıp 0.126 | doğruluk 0.982 | val token 0.984 | val ilk hamle 0.957 | val tam plan 0.944
+adım   1250 |  10.0 dk | lr 6.43e-04 | kayıp 0.120 | doğruluk 0.982 | val token 0.986 | val ilk hamle 0.962 | val tam plan 0.948
+adım   1500 |  11.9 dk | lr 5.17e-04 | kayıp 0.109 | doğruluk 0.985 | val token 0.987 | val ilk hamle 0.965 | val tam plan 0.955
+adım   1750 |  13.9 dk | lr 3.94e-04 | kayıp 0.101 | doğruluk 0.988 | val token 0.987 | val ilk hamle 0.965 | val tam plan 0.956
+adım   2000 |  15.9 dk | lr 2.84e-04 | kayıp 0.098 | doğruluk 0.988 | val token 0.989 | val ilk hamle 0.972 | val tam plan 0.961
+adım   2250 |  17.8 dk | lr 1.94e-04 | kayıp 0.090 | doğruluk 0.988 | val token 0.989 | val ilk hamle 0.969 | val tam plan 0.960
+adım   2500 |  19.7 dk | lr 1.33e-04 | kayıp 0.087 | doğruluk 0.989 | val token 0.990 | val ilk hamle 0.973 | val tam plan 0.963
+adım   2750 |  21.5 dk | lr 1.03e-04 | kayıp 0.080 | doğruluk 0.991 | val token 0.989 | val ilk hamle 0.972 | val tam plan 0.960
+bitti: 2832 adım, son val ilk hamle 0.975, en iyi 0.975 -> checkpoints/mazegpt.npz
